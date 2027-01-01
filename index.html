@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#141e29" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="description" content="한파인 밤, 히터를 켜고 방은 따뜻하게, 차단기는 떨어뜨리지 마세요. 90초 멀티탭 시뮬레이션 게임." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="꽂아도 돼? 자취방 한파 챌린지 — 멀티탭 과부하 게임" />
+<meta property="og:description" content="한파인 밤, 히터를 켜고 방은 따뜻하게, 차단기는 떨어뜨리지 마세요. 90초 멀티탭 시뮬레이션 게임." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="꽂아도 돼? 자취방 한파 챌린지 — 멀티탭 과부하 게임" />
+<meta name="twitter:description" content="한파인 밤, 히터를 켜고 방은 따뜻하게, 차단기는 떨어뜨리지 마세요. 90초 멀티탭 시뮬레이션 게임." />
+<link rel="icon" href="data:," />
+<title>꽂아도 돼? 자취방 한파 챌린지 — 멀티탭 과부하 게임</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#141e29; --bg-deep:#0f1722; --panel:#1d2b3b; --panel-2:#24364a; --panel-3:#2b4057;
+    --line:#354b63; --line-soft:#2a3d52;
+    --text:#eef4f8; --muted:#a7bccf; --faint:#7590a8;
+    --orange:#ff8a3d; --orange-2:#ffb03a; --orange-deep:#e96f1e;
+    --red:#ff5c4d; --amber:#ffc24d; --teal:#39d0a5; --teal-deep:#1f9d79;
+    --radius:16px;
+    --shadow:0 14px 34px rgba(4,10,18,.42);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.6px) 0 0/110px 110px,
+      radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1.6px) 55px 70px/150px 150px,
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.45;
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.25rem}
+  button:focus-visible{outline:3px solid var(--orange-2);outline-offset:2px}
+  .wrap{max-width:1140px;margin:0 auto;padding:20px 16px 28px}
+  .screen{display:none}
+  .screen.active{display:block}
+  .display{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;letter-spacing:.01em}
+  .num{font-variant-numeric:tabular-nums}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- 시작 화면 ---------- */
+  .start-grid{display:grid;gap:22px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--orange-2);font-weight:700;font-size:.86rem;
+    border:1px solid #6b4a2c;background:rgba(255,138,61,.1);padding:5px 12px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  h1.title{margin:14px 0 2px;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.04}
+  h1.title .q{color:var(--orange)}
+  .subtitle{margin:0;font-size:clamp(1.25rem,4.5vw,1.9rem);color:var(--muted)}
+  .subtitle strong{color:var(--text)}
+  .rule-line{margin:16px 0 0;font-size:1.05rem;color:var(--muted);max-width:34em}
+  .rule-line strong{color:var(--orange-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .chips li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--muted)}
+  .chips li strong{color:var(--text)}
+  .hero{margin-top:20px;border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;background:var(--bg-deep);box-shadow:var(--shadow)}
+  .hero svg{display:block;width:100%;height:auto}
+  .snow{animation:fall 5s linear infinite}
+  .snow.s2{animation-duration:7s;animation-delay:-2s}
+  .snow.s3{animation-duration:6s;animation-delay:-4s}
+  @keyframes fall{from{transform:translateY(-14px)}to{transform:translateY(26px)}}
+  .heatwave{animation:rise 2.2s ease-in-out infinite alternate}
+  @keyframes rise{from{opacity:.35}to{opacity:.95}}
+
+  .setup{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .setup h2{margin:0 0 4px;font-size:1.18rem}
+  .setup .hint{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+  .strip-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .strip-card{text-align:left;border:2px solid var(--line);background:var(--panel-2);border-radius:14px;padding:14px;min-height:44px;transition:border-color .15s,background .15s}
+  .strip-card:hover{border-color:var(--faint)}
+  .strip-card[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,138,61,.12)}
+  .strip-card .amps{font-size:1.5rem;line-height:1.1}
+  .strip-card .amps small{font-size:.85rem;color:var(--muted)}
+  .strip-card .name{font-weight:700;margin-top:2px}
+  .strip-card .spec{color:var(--muted);font-size:.86rem;margin-top:6px;line-height:1.5}
+  .strip-card .spec strong{color:var(--orange-2)}
+  .strip-card .tag{display:inline-block;margin-top:8px;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel-3);color:var(--muted)}
+  .strip-card[aria-pressed="true"] .tag{background:var(--orange);color:#231304}
+  .how{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .how li{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:.95rem}
+  .how li strong{color:var(--text)}
+  .how .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--panel-3);color:var(--orange-2);
+    display:grid;place-items:center;font-weight:800;font-size:.82rem;margin-top:1px}
+  .start-btn{display:block;width:100%;margin-top:20px;background:var(--orange);color:#231304;font-weight:800;
+    font-size:1.12rem;padding:16px;border-radius:14px;min-height:56px;transition:background .15s,transform .1s}
+  .start-btn:hover{background:var(--orange-2)}
+  .start-btn:active{transform:translateY(1px)}
+  .start-note{margin:10px 0 0;text-align:center;color:var(--faint);font-size:.86rem}
+
+  /* ---------- 게임 화면 ---------- */
+  .game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .clock-wrap{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .clock{font-size:2rem;line-height:1}
+  .clock-sub{color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .head-btns{display:flex;gap:8px}
+  .icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    display:grid;place-items:center;color:var(--muted)}
+  .icon-btn:hover{color:var(--text);border-color:var(--faint)}
+  .icon-btn svg{width:20px;height:20px}
+  .night-progress{height:8px;border-radius:99px;background:var(--panel-2);overflow:hidden;margin-bottom:14px}
+  .night-progress i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .25s linear}
+  .game-grid{display:grid;gap:14px;position:relative}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:10px 10px 9px;min-width:0}
+  .stat .label{font-size:.76rem;color:var(--faint);font-weight:700;white-space:nowrap}
+  .stat .value{font-size:1.28rem;font-weight:800;line-height:1.25;white-space:nowrap}
+  .stat .sub{font-size:.74rem;color:var(--muted);white-space:nowrap}
+  .stat.felt-ok{border-color:var(--teal-deep)}
+  .stat.felt-ok .value{color:var(--teal)}
+  .stat.felt-cold .value{color:#8fc7e8}
+  .stat.over .value{color:var(--red)}
+  .panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 16px}
+  .gauge-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .gauge-label{font-weight:800;font-size:.95rem}
+  .gauge-value{color:var(--muted);font-size:.9rem;text-align:right}
+  .gauge-value strong{color:var(--text);font-size:1.05rem}
+  .pill{display:inline-block;font-size:.76rem;font-weight:800;padding:2px 9px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  .pill.safe{background:rgba(57,208,165,.16);color:var(--teal)}
+  .pill.caution{background:rgba(255,194,77,.18);color:var(--amber)}
+  .pill.danger{background:rgba(255,92,77,.2);color:var(--red)}
+  .bar{position:relative;height:18px;border-radius:99px;background:var(--bg-deep);margin-top:8px;overflow:visible}
+  .bar .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;transition:width .25s linear,background .2s}
+  .bar .marker{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--text)}
+  .bar .marker.rating{background:var(--red)}
+  .bar-scale{position:relative;height:20px;margin-top:5px;font-size:.74rem;color:var(--faint)}
+  .bar-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .bar-scale span:first-child{transform:none}
+  .bar-scale #scale-safety{transform:translateX(-100%);padding-right:7px;color:var(--teal)}
+  .bar-scale #scale-rating{transform:translateX(7px);color:#ff8a80}
+  .heat-block{margin-top:12px}
+  .bar.heat{height:13px}
+  .banner{display:flex;gap:12px;align-items:center;border-radius:var(--radius);padding:12px 14px;border:1px solid var(--line-soft);background:var(--panel);min-height:66px}
+  .banner .b-icon{flex:none;width:40px;height:40px;border-radius:12px;background:var(--panel-3);display:grid;place-items:center;color:var(--muted)}
+  .banner .b-icon svg{width:23px;height:23px}
+  .banner .b-text{min-width:0;flex:1}
+  .banner .b-title{font-weight:800;line-height:1.3}
+  .banner .b-sub{color:var(--muted);font-size:.87rem;line-height:1.35}
+  .banner .b-badge{flex:none;font-weight:800;font-size:1.05rem;background:var(--panel-3);border-radius:10px;padding:6px 10px;white-space:nowrap}
+  .banner.warn{border-color:var(--orange-deep);background:rgba(255,138,61,.13)}
+  .banner.warn .b-icon{background:var(--orange);color:#231304}
+  .banner.warn .b-badge{background:var(--orange);color:#231304}
+  .banner.active-ev{border-color:#8a3a32;background:rgba(255,92,77,.13)}
+  .banner.active-ev .b-icon{background:var(--red);color:#2b0d09}
+  .banner.active-ev .b-badge{background:var(--red);color:#2b0d09}
+  .banner.pulse{animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}50%{box-shadow:0 0 0 5px rgba(255,138,61,.22)}}
+  .strip-panel{padding:8px 10px 2px}
+  .strip-panel svg{display:block;width:100%;height:auto}
+  .toggles-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+  .toggles-head h2{margin:0;font-size:1.02rem}
+  .toggles-head .kbd-hint{color:var(--faint);font-size:.8rem}
+  .toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .toggle-card{text-align:left;border:2px solid var(--line-soft);background:var(--panel);border-radius:16px;
+    padding:13px 14px;min-height:96px;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,background .15s}
+  .toggle-card:hover{border-color:var(--faint)}
+  .toggle-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .toggle-card .t-icon{width:34px;height:34px;border-radius:10px;background:var(--panel-3);display:grid;place-items:center;color:var(--muted)}
+  .toggle-card .t-icon svg{width:21px;height:21px}
+  .toggle-card .state{font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--panel-3);color:var(--faint)}
+  .toggle-card .t-name{font-weight:800;font-size:1rem;margin-top:5px}
+  .toggle-card .t-watts{color:var(--muted);font-size:.86rem}
+  .toggle-card .t-effect{color:var(--faint);font-size:.8rem;line-height:1.35}
+  .toggle-card.on{border-color:var(--orange-deep);background:rgba(255,138,61,.1)}
+  .toggle-card.on .t-icon{background:var(--orange);color:#231304}
+  .toggle-card.on .state{background:var(--orange);color:#231304}
+  .toggle-card.standby{border-color:#8a6a35;background:rgba(255,194,77,.08)}
+  .toggle-card.standby .t-icon{background:var(--amber);color:#2b1e04}
+  .toggle-card.standby .state{background:var(--amber);color:#2b1e04}
+  .task-progress{margin-top:12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:11px 14px}
+  .task-progress .row{display:flex;justify-content:space-between;font-size:.87rem;color:var(--muted)}
+  .task-progress .row strong{color:var(--text)}
+  .task-progress .track{height:9px;border-radius:99px;background:var(--bg-deep);margin-top:7px;overflow:hidden}
+  .task-progress .track i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+  .paused-veil{position:absolute;inset:-6px;background:rgba(10,17,26,.78);border-radius:20px;display:none;
+    place-items:center;z-index:5;text-align:center;padding:20px}
+  .paused-veil.show{display:grid}
+  .paused-veil .box{background:var(--panel-2);border:1px solid var(--line);border-radius:18px;padding:26px 30px;box-shadow:var(--shadow)}
+  .paused-veil p{margin:0 0 14px;font-size:1.15rem;font-weight:800}
+  .resume-btn{background:var(--orange);color:#231304;font-weight:800;padding:13px 26px;border-radius:12px;min-height:50px;font-size:1rem}
+
+  /* ---------- 결과 화면 ---------- */
+  .result-grid{display:grid;gap:14px}
+  .grade-panel{text-align:center;padding:26px 20px 22px}
+  .grade-letter{font-size:5.2rem;line-height:1;color:var(--orange)}
+  .grade-letter.gS{color:var(--orange-2)} .grade-letter.gA{color:var(--teal)}
+  .grade-letter.gB{color:var(--amber)} .grade-letter.gC{color:var(--red)}
+  .grade-name{font-size:1.5rem;margin-top:4px}
+  .grade-score{color:var(--muted);margin-top:2px}
+  .grade-score strong{color:var(--text);font-size:1.35rem}
+  .grade-summary{color:var(--muted);margin:12px auto 0;max-width:36em;font-size:.97rem}
+  .grade-summary strong{color:var(--text)}
+  .result-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;padding:0;list-style:none}
+  .result-chips li{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:5px 12px;font-size:.86rem;color:var(--muted)}
+  .result-chips li strong{color:var(--text)}
+  .panel h2{margin:0 0 12px;font-size:1.05rem}
+  .break-row{margin-bottom:14px}
+  .break-row:last-child{margin-bottom:2px}
+  .break-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .break-head .b-name{font-weight:800}
+  .break-head .b-score{color:var(--muted);font-size:.9rem}
+  .break-head .b-score strong{color:var(--text);font-size:1.1rem}
+  .break-track{height:12px;border-radius:99px;background:var(--bg-deep);margin-top:6px;overflow:hidden}
+  .break-track i{display:block;height:100%;border-radius:99px}
+  .break-sub{color:var(--faint);font-size:.83rem;margin-top:5px}
+  .graph-panel #graph{max-width:780px;margin:0 auto}
+  .graph-panel svg{display:block;width:100%;height:auto}
+  .graph-legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.83rem;margin-top:8px}
+  .graph-legend .sw{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .coach-list,.check-list{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+  .coach-list li,.check-list li{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:.95rem}
+  .coach-list li strong,.check-list li strong{color:var(--text)}
+  .coach-list .n{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,138,61,.16);color:var(--orange-2);
+    display:grid;place-items:center;font-weight:800;font-size:.82rem;margin-top:1px}
+  .check-list .ck{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(57,208,165,.15);color:var(--teal);
+    display:grid;place-items:center;margin-top:1px}
+  .check-list .ck svg{width:15px;height:15px}
+  .result-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-primary{background:var(--orange);color:#231304;font-weight:800;padding:15px;border-radius:14px;min-height:54px;font-size:1.02rem}
+  .btn-primary:hover{background:var(--orange-2)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--text);font-weight:700;padding:15px;border-radius:14px;min-height:54px;background:var(--panel)}
+  .btn-ghost:hover{border-color:var(--faint)}
+  .disclaimer{margin:18px 2px 0;color:var(--faint);font-size:.82rem;line-height:1.6;text-align:center}
+  .disclaimer strong{color:var(--muted)}
+
+  /* ---------- 긴장 연출 / 미니 자취방 / 공유 ---------- */
+  #danger-vignette{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;
+    box-shadow:inset 0 0 90px 34px rgba(255,45,30,.55), inset 0 0 22px 6px rgba(255,45,30,.5)}
+  body.heat-danger #danger-vignette{animation:vignette-pulse .72s ease-in-out infinite}
+  body.heat-critical #danger-vignette{animation-duration:.42s}
+  @keyframes vignette-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+  .banner.warn .b-badge{font-size:1.35rem;padding:8px 14px;animation:badge-thump .5s ease-in-out infinite alternate}
+  @keyframes badge-thump{from{transform:scale(1)}to{transform:scale(1.14)}}
+  .bar.heat.danger .fill{animation:heat-flash .45s ease-in-out infinite alternate}
+  @keyframes heat-flash{from{filter:brightness(.85)}to{filter:brightness(1.45)}}
+  .combo-chip{display:none;margin-top:10px;border:1px solid #8a6a35;background:rgba(255,194,77,.13);
+    color:var(--amber);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:800;width:fit-content}
+  .combo-chip.show{display:block}
+  .combo-chip strong{color:#ffe1a1}
+  .room-panel{padding:10px}
+  .room-scene{position:relative;width:min(100%,470px);aspect-ratio:1/1;margin:0 auto;border-radius:14px;overflow:hidden;background:#182635}
+  .room-scene svg{display:block;width:100%;height:100%}
+  .room-caption{display:flex;justify-content:space-between;gap:10px;color:var(--faint);font-size:.8rem;padding:8px 4px 2px}
+  .room-caption strong{color:var(--muted)}
+  .shiver{animation:shiver .16s linear infinite}
+  @keyframes shiver{0%{transform:translateX(0)}25%{transform:translateX(-1.6px)}75%{transform:translateX(1.6px)}100%{transform:translateX(0)}}
+  .breath{animation:breath 1.5s ease-out infinite}
+  @keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.6)}35%{opacity:.75}100%{opacity:0;transform:translate(16px,-8px) scale(1.5)}}
+  .smoke{animation:smoke-rise 1.6s ease-out infinite}
+  .smoke.s2{animation-delay:-.8s}
+  @keyframes smoke-rise{0%{opacity:0;transform:translateY(6px)}35%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+  .lamp-flicker{animation:lamp-flicker .38s steps(2,end) infinite}
+  @keyframes lamp-flicker{0%,100%{opacity:1}45%{opacity:.35}60%{opacity:.9}75%{opacity:.5}}
+  .glow-pulse{animation:glow-pulse 1s ease-in-out infinite alternate}
+  @keyframes glow-pulse{from{opacity:.45}to{opacity:.95}}
+  .event-bob{animation:event-bob .8s ease-in-out infinite alternate}
+  @keyframes event-bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  .pop-toast{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) scale(.7);z-index:6;
+    background:rgba(20,14,4,.88);border:2px solid var(--amber);color:#ffe1a1;border-radius:16px;
+    padding:12px 22px;text-align:center;opacity:0;pointer-events:none;box-shadow:var(--shadow);white-space:nowrap}
+  .pop-toast .pop-big{font-size:1.7rem;line-height:1.1;color:var(--amber)}
+  .pop-toast .pop-sub{font-size:.88rem;font-weight:700;color:var(--text)}
+  .pop-toast.show{animation:pop-in 1.7s ease-out forwards}
+  @keyframes pop-in{0%{opacity:0;transform:translate(-50%,-30%) scale(.65)}
+    16%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+    26%{transform:translate(-50%,-50%) scale(1)}
+    78%{opacity:1}100%{opacity:0;transform:translate(-50%,-72%) scale(1)}}
+  .challenge-banner{display:none;gap:12px;align-items:center;border:1.5px solid var(--orange-deep);
+    background:rgba(255,138,61,.14);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+  .challenge-banner.show{display:flex}
+  .challenge-banner .c-grade{flex:none;width:52px;height:52px;border-radius:14px;background:var(--orange);
+    color:#231304;display:grid;place-items:center;font-size:1.7rem}
+  .challenge-banner p{margin:0;color:var(--muted);font-size:.96rem}
+  .challenge-banner p strong{color:var(--text)}
+  .keywords{margin:16px 2px 0;color:var(--faint);font-size:.88rem;text-align:center;line-height:1.7}
+  .keywords strong{color:var(--muted)}
+  .result-btns .btn-share{grid-column:1/-1;background:var(--teal);color:#06231a;font-weight:800;
+    padding:15px;border-radius:14px;min-height:54px;font-size:1.02rem}
+  .result-btns .btn-share:hover{background:#4fe0ba}
+
+  @media (min-width:900px){
+    .wrap{padding:34px 24px 40px}
+    .start-grid{grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+    .game-grid{grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+    .result-grid{grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .graph-panel,.result-btns{grid-column:1/-1}
+  }
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 22px}
+    .stat .value{font-size:1.08rem}
+    .stat{padding:8px}
+    .clock{font-size:1.65rem}
+    .clock-sub{display:none}
+    .toggles-head .kbd-hint{display:none}
+    .strip-card{padding:12px}
+    .game-head{margin-bottom:8px}
+    .night-progress{margin-bottom:10px}
+    .game-grid{gap:10px}
+    .panel{padding:12px 14px}
+    .banner{padding:10px 12px;min-height:54px}
+    .banner .b-sub{font-size:.84rem}
+    .strip-panel{padding:6px 8px 0}
+    .room-panel{padding:8px}
+    .room-scene{width:min(100%,330px)}
+    .room-caption{font-size:.76rem}
+    .pop-toast .pop-big{font-size:1.35rem}
+    .toggles-head{margin-bottom:8px}
+    .toggles{gap:8px}
+    .toggle-card{min-height:0;padding:10px 12px;gap:2px}
+    .toggle-card .t-icon{width:30px;height:30px}
+    .toggle-card .t-name{margin-top:3px}
+    .toggle-card .t-effect{font-size:.78rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .snow,.heatwave,.banner.pulse,.shiver,.breath,.smoke,.lamp-flicker,.glow-pulse,
+    .event-bob,.banner.warn .b-badge,.bar.heat.danger .fill{animation:none}
+    body.heat-danger #danger-vignette{animation:none;opacity:.55}
+    .pop-toast.show{animation:none;opacity:1}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- ============ 시작 화면 ============ -->
+  <section id="screen-start" class="screen active" aria-label="시작 화면">
+    <div class="challenge-banner" id="challenge-banner" role="status">
+      <span class="c-grade display" id="challenge-grade">A</span>
+      <p id="challenge-text"></p>
+    </div>
+    <div class="start-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>한파 특보 · 오늘 밤 -10°C</span>
+        <h1 class="title display">꽂아도 돼<span class="q">?</span></h1>
+        <p class="subtitle display"><strong>자취방 한파 챌린지</strong></p>
+        <p class="rule-line">18:00부터 자정까지, 방은 <strong>체감 19°C 이상</strong>으로 따뜻하게.
+          하지만 멀티탭 안전선을 넘기면 전선이 달아오르고, 결국 <strong>차단기가 떨어져요.</strong>
+          예고는 단 <strong>3초</strong>, 돌발 가전은 매 판 다른 시각에 찾아와요.</p>
+        <ul class="chips">
+          <li>실제 <strong>90초</strong> = 하룻밤 6시간</li>
+          <li>전기요금 예산 <strong>800원</strong></li>
+          <li>안전선 = 정격의 <strong>80%</strong></li>
+          <li>22시 이후 바깥 <strong>-14°C</strong> 한파 심화</li>
+        </ul>
+        <div class="hero" aria-hidden="true">
+          <svg viewBox="0 0 640 350" role="img" aria-label="눈 내리는 밤, 히터가 켜진 자취방 일러스트">
+            <rect width="640" height="350" fill="#182635"/>
+            <rect y="288" width="640" height="62" fill="#111c28"/>
+            <rect y="284" width="640" height="5" fill="#24364a"/>
+            <!-- 창문 -->
+            <rect x="42" y="34" width="226" height="212" rx="8" fill="#0b1420"/>
+            <rect x="42" y="34" width="226" height="212" rx="8" fill="none" stroke="#354b63" stroke-width="7"/>
+            <line x1="155" y1="34" x2="155" y2="246" stroke="#354b63" stroke-width="6"/>
+            <line x1="42" y1="140" x2="268" y2="140" stroke="#354b63" stroke-width="6"/>
+            <circle cx="222" cy="74" r="17" fill="#f2e3b3"/>
+            <circle cx="214" cy="68" r="15" fill="#0b1420" opacity=".28"/>
+            <rect x="58" y="196" width="42" height="50" fill="#16222f"/>
+            <rect x="112" y="178" width="34" height="68" fill="#131f2c"/>
+            <rect x="196" y="188" width="52" height="58" fill="#16222f"/>
+            <g fill="#ffb03a">
+              <rect x="68" y="208" width="7" height="9"/><rect x="84" y="222" width="7" height="9"/>
+              <rect x="122" y="192" width="7" height="9"/><rect x="210" y="202" width="7" height="9"/>
+              <rect x="228" y="218" width="7" height="9"/>
+            </g>
+            <g fill="#e8f2f8">
+              <circle class="snow" cx="76" cy="66" r="3"/><circle class="snow s2" cx="128" cy="52" r="2.4"/>
+              <circle class="snow s3" cx="182" cy="92" r="2.8"/><circle class="snow s2" cx="96" cy="118" r="2.2"/>
+              <circle class="snow" cx="238" cy="128" r="2.6"/><circle class="snow s3" cx="66" cy="158" r="2.4"/>
+              <circle class="snow s2" cx="206" cy="162" r="2.2"/><circle class="snow" cx="140" cy="196" r="2.6"/>
+            </g>
+            <rect x="34" y="244" width="242" height="10" rx="4" fill="#2b4057"/>
+            <!-- 전기장판 위 이불 -->
+            <rect x="96" y="292" width="238" height="26" rx="13" fill="#2b4057"/>
+            <rect x="96" y="292" width="238" height="9" rx="4.5" fill="#ff8a3d" opacity=".75"/>
+            <path d="M120 292 q60 -34 128 -26 q52 6 78 26 z" fill="#3d5a78"/>
+            <circle cx="132" cy="270" r="15" fill="#e8b48f"/>
+            <path d="M117 268 a15 15 0 0 1 30 -4 l-30 2 z" fill="#24364a"/>
+            <!-- 히터 -->
+            <g>
+              <path class="heatwave" d="M478 128 q-7 -14 0 -26 q7 -12 0 -24" fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round"/>
+              <path class="heatwave" d="M508 128 q-7 -14 0 -26 q7 -12 0 -24" fill="none" stroke="#ff8a3d" stroke-width="4" stroke-linecap="round"/>
+              <path class="heatwave" d="M538 128 q-7 -14 0 -26 q7 -12 0 -24" fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round"/>
+              <rect x="452" y="142" width="112" height="128" rx="14" fill="#24364a" stroke="#354b63" stroke-width="3"/>
+              <g stroke="#ff8a3d" stroke-width="7" stroke-linecap="round">
+                <line x1="478" y1="162" x2="478" y2="238"/>
+                <line x1="508" y1="162" x2="508" y2="238"/>
+                <line x1="538" y1="162" x2="538" y2="238"/>
+              </g>
+              <g stroke="#ffb03a" stroke-width="3" stroke-linecap="round" opacity=".8">
+                <line x1="478" y1="162" x2="478" y2="238"/>
+                <line x1="508" y1="162" x2="508" y2="238"/>
+                <line x1="538" y1="162" x2="538" y2="238"/>
+              </g>
+              <rect x="466" y="270" width="16" height="16" fill="#354b63"/>
+              <rect x="534" y="270" width="16" height="16" fill="#354b63"/>
+            </g>
+            <!-- 멀티탭과 전선 -->
+            <path d="M470 286 q-40 26 -92 22" fill="none" stroke="#7590a8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M330 306 q26 -2 44 4" fill="none" stroke="#7590a8" stroke-width="5" stroke-linecap="round"/>
+            <rect x="352" y="298" width="118" height="30" rx="15" fill="#e8edf1"/>
+            <g fill="#9db2c4">
+              <circle cx="380" cy="313" r="6"/><circle cx="408" cy="313" r="6"/><circle cx="436" cy="313" r="6"/>
+            </g>
+            <circle cx="458" cy="313" r="5" fill="#ff5c4d"/>
+            <rect x="372" y="284" width="16" height="18" rx="4" fill="#354b63"/>
+            <rect x="400" y="284" width="16" height="18" rx="4" fill="#354b63"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="setup">
+        <h2>내 멀티탭은 어떤 거예요?</h2>
+        <p class="hint">정격이 클수록 여유롭지만, 안전선(정격의 80%)을 지키는 습관이 핵심이에요.</p>
+        <div class="strip-options" role="group" aria-label="멀티탭 선택">
+          <button type="button" class="strip-card" id="strip-10" aria-pressed="true">
+            <div class="amps display">10A <small>오래된 것</small></div>
+            <div class="spec">정격 <strong>2,200W</strong><br/>안전선 <strong>1,760W</strong>까지</div>
+            <span class="tag">긴장 모드 · 기본값</span>
+          </button>
+          <button type="button" class="strip-card" id="strip-16" aria-pressed="false">
+            <div class="amps display">16A <small>고용량</small></div>
+            <div class="spec">정격 <strong>3,520W</strong><br/>안전선 <strong>2,816W</strong>까지</div>
+            <span class="tag">여유 모드</span>
+          </button>
+        </div>
+        <ul class="how">
+          <li><span class="n">1</span><span><strong>가전을 켜고 끄세요.</strong> 히터 1,500W, 전기장판 120W(체감 +2°C), PC 300W, 조명·충전기 50W.</span></li>
+          <li><span class="n">2</span><span><strong>안전선을 넘기면 발열이 차올라요.</strong> 발열 70부터 화면이 붉게 맥동하고, 100에서 차단기가 떨어집니다. 발열 80 이상에서 빠져나오면 <strong>아슬아슬 보너스</strong>!</span></li>
+          <li><span class="n">3</span><span><strong>돌발 예고는 3초뿐이에요.</strong> 드라이어·전자레인지·고데기·포트·에어프라이어·룸메 미니히터, 총 6번이 매 판 다른 시각에 강제로 켜져요.</span></li>
+        </ul>
+        <button type="button" class="start-btn" id="btn-start">90초 버티기 시작</button>
+        <p class="start-note">로그인 없이 바로 플레이 · 점수는 따뜻함 40 + 안전 40 + 절약 20</p>
+      </div>
+    </div>
+    <p class="keywords"><strong>멀티탭 과부하 게임</strong> — 자취방 한파에 히터는 켜고, 차단기는 지키고, 전기요금은 아끼는 90초.<br/>
+      #멀티탭 #자취방 #한파 #전기요금 #차단기</p>
+    <p class="disclaimer">가전 소비전력은 <strong>대표값</strong>이며 실제 제품 라벨과 다를 수 있어요. 이 게임은 <strong>참고용 시뮬레이션</strong>입니다.
+      실제 전열기구는 <strong>벽면 단독 콘센트</strong> 사용이 원칙이에요. 전기요금은 kWh × 150원 가정으로 계산해요.</p>
+  </section>
+
+  <!-- ============ 게임 화면 ============ -->
+  <section id="screen-game" class="screen" aria-label="게임 화면">
+    <div class="game-head">
+      <div class="clock-wrap">
+        <span class="clock display num" id="clock">18:00</span>
+        <span class="clock-sub" id="outside-label">자정까지 버티기 · 바깥 -10°C</span>
+      </div>
+      <div class="head-btns">
+        <button type="button" class="icon-btn" id="btn-sound" aria-label="소리 끄기" aria-pressed="true"></button>
+        <button type="button" class="icon-btn" id="btn-pause" aria-label="일시정지"></button>
+        <button type="button" class="icon-btn" id="btn-restart" aria-label="처음부터 다시 시작"></button>
+      </div>
+    </div>
+    <div class="night-progress" aria-hidden="true"><i id="night-fill"></i></div>
+
+    <div class="game-grid" id="game-grid">
+      <div>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">실내온도</div>
+            <div class="value num" id="stat-indoor">15.0°C</div>
+            <div class="sub">시작 15°C</div>
+          </div>
+          <div class="stat" id="stat-felt-card">
+            <div class="label">체감온도</div>
+            <div class="value num" id="stat-felt">17.0°C</div>
+            <div class="sub">목표 19°C+</div>
+          </div>
+          <div class="stat" id="stat-cost-card">
+            <div class="label">누적 요금</div>
+            <div class="value num" id="stat-cost">0원</div>
+            <div class="sub">예산 800원</div>
+          </div>
+          <div class="stat">
+            <div class="label">남은 시간</div>
+            <div class="value num" id="stat-left">6:00</div>
+            <div class="sub">게임 시간</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <div class="gauge-row">
+            <span class="gauge-label">멀티탭 부하<span class="pill safe" id="load-pill">안전</span></span>
+            <span class="gauge-value"><strong class="num" id="load-watts">0W</strong> <span class="num" id="load-pct">(0%)</span></span>
+          </div>
+          <div class="bar" role="meter" id="load-meter" aria-label="멀티탭 부하율" aria-valuemin="0" aria-valuemax="125" aria-valuenow="0">
+            <div class="fill" id="load-fill" style="background:var(--teal)"></div>
+            <div class="marker" id="marker-safety" style="left:64%"></div>
+            <div class="marker rating" id="marker-rating" style="left:80%"></div>
+          </div>
+          <div class="bar-scale num" aria-hidden="true">
+            <span style="left:0">0</span>
+            <span id="scale-safety" style="left:64%">안전선 1,760</span>
+            <span id="scale-rating" style="left:80%">정격 2,200</span>
+          </div>
+          <div class="heat-block">
+            <div class="gauge-row">
+              <span class="gauge-label">전선 발열</span>
+              <span class="gauge-value"><strong class="num" id="heat-pct">0</strong> / 100</span>
+            </div>
+            <div class="bar heat" role="meter" id="heat-bar" aria-label="전선 발열 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="fill" id="heat-fill" style="background:var(--teal)"></div>
+            </div>
+          </div>
+          <div class="combo-chip" id="combo-chip" role="status"></div>
+        </div>
+
+        <div class="banner" id="banner" style="margin-top:12px">
+          <span class="b-icon" id="banner-icon"></span>
+          <span class="b-text">
+            <span class="b-title" id="banner-title">오늘 밤 돌발 이벤트가 6번 있어요</span><br/>
+            <span class="b-sub" id="banner-sub">예고는 단 3초. 뜨는 순간 바로 꺼야 해요.</span>
+          </span>
+          <span class="b-badge num" id="banner-badge" hidden></span>
+        </div>
+
+        <div class="panel room-panel" style="margin-top:12px">
+          <div class="room-scene" id="room-scene">
+            <div id="room-svg" aria-hidden="true"></div>
+            <div class="pop-toast" id="pop-toast" aria-hidden="true">
+              <div class="pop-big display" id="pop-big">아슬아슬!</div>
+              <div class="pop-sub" id="pop-sub"></div>
+            </div>
+          </div>
+          <div class="room-caption"><span><strong>내 자취방</strong> · 가전 상태가 그대로 보여요</span><span id="room-caption-right">바깥 -10°C</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="toggles-head">
+          <h2>가전 켜고 끄기</h2>
+          <span class="kbd-hint">키보드 1~4 토글 · P 일시정지</span>
+        </div>
+        <div class="toggles" id="toggles"></div>
+        <div class="task-progress">
+          <div class="row"><span>PC 과제 진행 <span style="color:var(--faint)">(보너스 목표)</span></span><strong class="num" id="task-pct">0%</strong></div>
+          <div class="track"><i id="task-fill"></i></div>
+          <div class="row" style="margin-top:6px;font-size:.8rem"><span id="task-note">PC를 켜 두면 과제가 진행돼요. 히터와 같이 켜면 안전선을 넘어요.</span></div>
+        </div>
+        <p class="disclaimer" style="text-align:left;margin-top:14px">소비전력은 대표값 · 참고용 시뮬레이션 · 전열기구는 벽면 단독 콘센트 원칙 · 요금 kWh × 150원 가정</p>
+      </div>
+
+      <div class="paused-veil" id="paused-veil">
+        <div class="box">
+          <p>일시정지 중이에요</p>
+          <button type="button" class="resume-btn" id="btn-resume">계속 버티기</button>
+        </div>
+      </div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="live-region"></div>
+  </section>
+
+  <!-- ============ 결과 화면 ============ -->
+  <section id="screen-result" class="screen" aria-label="결과 화면">
+    <div class="result-grid">
+      <div class="panel grade-panel">
+        <div class="grade-letter display" id="grade-letter">A</div>
+        <div class="grade-name display" id="grade-name">따뜻한 자취생</div>
+        <div class="grade-score"><strong class="num" id="grade-score">0점</strong> / 100점</div>
+        <p class="grade-summary" id="grade-summary"></p>
+        <ul class="result-chips" id="result-chips"></ul>
+      </div>
+
+      <div class="panel">
+        <h2>점수 breakdown</h2>
+        <div id="breakdown"></div>
+      </div>
+
+      <div class="panel graph-panel">
+        <h2>부하 그래프 리플레이</h2>
+        <div id="graph"></div>
+        <div class="graph-legend">
+          <span><span class="sw" style="background:var(--orange)"></span>동시 사용 전력</span>
+          <span><span class="sw" style="background:var(--teal)"></span>안전선 (정격 80%)</span>
+          <span><span class="sw" style="background:var(--red)"></span>정격 초과 구간</span>
+        </div>
+        <p class="break-sub" id="graph-note" style="margin-top:8px"></p>
+      </div>
+
+      <div class="panel">
+        <h2>코치 한마디</h2>
+        <ul class="coach-list" id="coach-list"></ul>
+      </div>
+
+      <div class="panel">
+        <h2>내 방 체크리스트</h2>
+        <ul class="check-list">
+          <li><span class="ck" data-icon="check"></span><span><strong>멀티탭 정격 라벨 확인</strong> — 10A인지 16A인지, 안전선은 그 80%예요.</span></li>
+          <li><span class="ck" data-icon="check"></span><span><strong>전열기구는 벽면 단독 콘센트</strong> — 히터·포트·드라이어는 멀티탭에 같이 꽂지 마세요.</span></li>
+          <li><span class="ck" data-icon="check"></span><span><strong>문어발 금지</strong> — 멀티탭에 멀티탭을 이어 꽂으면 정격을 쉽게 넘어요.</span></li>
+          <li><span class="ck" data-icon="check"></span><span><strong>전선 눌림·발열 확인</strong> — 가구 밑에 눌린 전선, 만졌을 때 뜨거운 플러그는 교체 신호예요.</span></li>
+        </ul>
+      </div>
+
+      <div class="result-btns">
+        <button type="button" class="btn-share" id="btn-share">결과 공유하고 친구에게 도전장 보내기</button>
+        <button type="button" class="btn-primary" id="btn-again">다시 하기</button>
+        <button type="button" class="btn-ghost" id="btn-change-strip">멀티탭 바꿔서 하기</button>
+      </div>
+    </div>
+    <p class="disclaimer">가전 소비전력은 <strong>대표값</strong>이며 실제 제품 라벨과 다를 수 있어요. 이 게임은 <strong>참고용 시뮬레이션</strong>입니다.
+      실제 전열기구는 <strong>벽면 단독 콘센트</strong> 사용이 원칙이에요. 전기요금은 kWh × 150원 가정으로 계산했어요.</p>
+  </section>
+</main>
+<div id="danger-vignette" aria-hidden="true"></div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Math.round(n).toLocaleString("ko-KR"); };
+
+  /* ---------- 아이콘 (선 SVG) ---------- */
+  var ICONS = {
+    heater:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M9 11v5M12 11v5M15 11v5M8 5c-1-1.2 1-1.8 0-3M12 5c-1-1.2 1-1.8 0-3M16 5c-1-1.2 1-1.8 0-3M8 19v2M16 19v2"/>',
+    mat:'<rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 13c2-2 4 2 6 0s4 2 6 0"/><rect x="5" y="4.5" width="6" height="4" rx="1.5"/>',
+    pc:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+    light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/>',
+    dryer:'<path d="M3 7h10l6 2.5-6 2.5H9l-1.2 8H4.6L6 12H3z"/><path d="M19 9.5h2M19.5 12H21"/>',
+    microwave:'<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="9" height="6" rx="1"/><path d="M18.5 9.5h.01M18.5 12.5h.01M18.5 15.5h.01"/>',
+    kettle:'<path d="M7 21h10l-1-9H8z"/><path d="M8 12L4.5 8.5M16 12c2.5.5 3.5 2 3.5 4M9 8h6l1 4H8z"/>',
+    fryer:'<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M9.5 9h5M9 14h6M12 14v3"/>',
+    straightener:'<path d="M6 3v9l5 9M11 3v9l-1 2"/><path d="M6 7h5M14 5c1.5 1.5-1.5 3 0 4.5M18 5c1.5 1.5-1.5 3 0 4.5"/>',
+    miniheater:'<rect x="6" y="7" width="12" height="11" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M9 21h6M12 18v3M9 4c-1-1 1-1.6 0-2.6M15 4c-1-1 1-1.6 0-2.6"/>',
+    warning:'<path d="M12 4L2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+    moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+    check:'<path d="M4 12.5l5 5L20 6.5"/>',
+    pause:'<path d="M8 5v14M16 5v14"/>',
+    play:'<path d="M7 4.5l13 7.5-13 7.5z"/>',
+    restart:'<path d="M4 5v6h6"/><path d="M4.6 11a8 8 0 1 1-1.1 6"/>',
+    soundOn:'<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
+    soundOff:'<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M16 10l5 5M21 10l-5 5"/>'
+  };
+  function icon(name, size){
+    return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
+  }
+
+  /* ---------- 게임 데이터 (확정 설계) ---------- */
+  var APPLIANCES = [
+    {id:"heater", name:"전기히터", watts:1500, color:"#ff8a3d", effect:"실내온도를 올려요"},
+    {id:"mat",    name:"전기장판", watts:120,  color:"#39d0a5", effect:"체감 +2°C · 가성비"},
+    {id:"pc",     name:"PC",       watts:300,  color:"#7fb3d9", effect:"켜면 과제 진행"},
+    {id:"light",  name:"조명·충전기", watts:50, color:"#ffc24d", effect:"기본 부하"}
+  ];
+  var EVENTS = [
+    {id:"dryer",        at:82,  dur:8,  watts:1400, name:"헤어드라이어", short:"드라이어", warn:"친구가 드라이어를 켜려고 해요", active:"친구가 드라이어 사용 중"},
+    {id:"microwave",    at:142, dur:5,  watts:1200, name:"전자레인지",   short:"전자레인지", warn:"룸메가 전자레인지를 돌리려고 해요", active:"룸메가 전자레인지 사용 중"},
+    {id:"straightener", at:192, dur:6,  watts:1000, name:"고데기",       short:"고데기", warn:"친구가 고데기를 켜려고 해요", active:"친구가 고데기 사용 중"},
+    {id:"kettle",       at:238, dur:3,  watts:1500, name:"전기포트",     short:"전기포트", warn:"누군가 전기포트 물을 끓이려고 해요", active:"전기포트 물 끓이는 중"},
+    {id:"fryer",        at:282, dur:15, watts:1500, name:"에어프라이어", short:"에어프라이어", warn:"에어프라이어로 야식을 만들려고 해요", active:"에어프라이어 야식 만드는 중"},
+    {id:"miniheater",   at:326, dur:12, watts:1200, name:"룸메 미니히터", short:"미니히터", warn:"룸메가 미니히터를 켜려고 해요", active:"룸메 미니히터 가동 중"}
+  ];
+  var TOTAL_MIN = 360;           /* 18:00 → 24:00 */
+  var TICK_MS = 250;             /* 실제 250ms = 게임 1분, 총 90초 */
+  var WARN_TICKS = 12;           /* 예고 3초 전 */
+  var BUDGET = 800, PRICE_PER_KWH = 150;
+  var TASK_TARGET = 120;         /* PC 과제 완료까지 필요한 게임 분 */
+
+  var selectedAmps = 10;
+  var state = null;
+  var timer = null;
+  var soundOn = true;
+  var audioCtx = null;
+
+  function rating(){ return selectedAmps * 220; }        /* 10A=2,200W / 16A=3,520W */
+  function safetyLine(){ return rating() * 0.8; }
+  function clockText(min){
+    var h = 18 + Math.floor(min/60), m = min % 60;
+    return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  }
+
+  /* 매 판 이벤트 시각 ±20분 흔들기 (겹치지 않게 최소 간격 유지) */
+  function scheduleEvents(){
+    var out = [], prevEnd = 24;
+    EVENTS.forEach(function(base, i){
+      var jitter = Math.round((Math.random()*2 - 1) * 20);
+      var at = base.at + jitter;
+      at = Math.max(at, prevEnd + 16);
+      at = Math.min(at, TOTAL_MIN - base.dur - 4 - (EVENTS.length - 1 - i) * 22);
+      at = Math.max(at, prevEnd + 10);
+      var e = {id:base.id, at:at, dur:base.dur, watts:base.watts, name:base.name,
+               short:base.short, warn:base.warn, active:base.active};
+      out.push(e);
+      prevEnd = at + base.dur;
+    });
+    return out;
+  }
+  /* 22:00(240분)부터 23:00까지 바깥 -10°C → -14°C 한파 심화 */
+  function coldProgress(min){
+    if (min <= 240) return 0;
+    if (min >= 300) return 1;
+    return (min - 240) / 60;
+  }
+  function outsideTemp(min){ return -10 - 4 * coldProgress(min); }
+
+  function resetState(){
+    state = {
+      minute:0, indoor:15, heat:0, kwh:0,
+      on:{heater:true, mat:true, pc:false, light:true},
+      heaterStandby:false,
+      warm:0, caution:0, danger:0, maxHeat:0,
+      peak:0, peakMinute:0, history:[],
+      matMin:0, pcMin:0, heaterMin:0, taskProgress:0,
+      running:false, paused:false, ending:false, tripped:false, tripMinute:null,
+      bannerKey:"", wasDanger:false, stripSig:"",
+      events:scheduleEvents(), tickCount:0, lastAlarmTick:-99, warnSecond:-1,
+      nearMissArmed:false, nearMissCount:0, nearMissBonus:0,
+      comboTicks:0, comboLevel:0, comboBonus:0, coldSnapAnnounced:false,
+      heatWarned70:false, heatWarned85:false
+    };
+  }
+
+  function activeEvent(){
+    for (var i=0;i<state.events.length;i++){
+      var e = state.events[i];
+      if (state.minute >= e.at && state.minute < e.at + e.dur) return e;
+    }
+    return null;
+  }
+  function warnEvent(){
+    for (var i=0;i<state.events.length;i++){
+      var e = state.events[i];
+      if (state.minute >= e.at - WARN_TICKS && state.minute < e.at) return e;
+    }
+    return null;
+  }
+  function nextEvent(){
+    for (var i=0;i<state.events.length;i++){
+      if (state.events[i].at > state.minute) return state.events[i];
+    }
+    return null;
+  }
+  function remainingEvents(){
+    return state.events.filter(function(e){ return e.at + e.dur > state.minute; }).length;
+  }
+  function heaterWatts(){ return (state.on.heater && !state.heaterStandby) ? 1500 : 0; }
+  function toggleLoad(){
+    var sum = heaterWatts();
+    if (state.on.mat) sum += 120;
+    if (state.on.pc) sum += 300;
+    if (state.on.light) sum += 50;
+    return sum;
+  }
+  function currentLoad(){
+    var ev = activeEvent();
+    return toggleLoad() + (ev ? ev.watts : 0);
+  }
+  function feltTemp(){ return state.indoor + (state.on.mat ? 2 : 0); }
+  function costWon(){ return state.kwh * PRICE_PER_KWH; }
+
+  /* ---------- 소리 / 진동 ---------- */
+  function ensureAudio(){
+    if (!audioCtx){
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ audioCtx = null; }
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function beep(freq, dur, type, gain, delay){
+    if (!soundOn || !audioCtx) return;
+    var t = audioCtx.currentTime + (delay||0);
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(gain || 0.04, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur||0.12));
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + (dur||0.12) + 0.02);
+  }
+  function vibrate(pattern){
+    if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch(e){} }
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function showScreen(id){
+    ["screen-start","screen-game","screen-result"].forEach(function(s){
+      $(s).classList.toggle("active", s === id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- 가전 카드 ---------- */
+  function buildToggles(){
+    var wrap = $("toggles");
+    wrap.innerHTML = "";
+    APPLIANCES.forEach(function(a, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toggle-card";
+      btn.id = "toggle-" + a.id;
+      btn.setAttribute("aria-pressed","false");
+      btn.setAttribute("aria-label", a.name + " " + fmt(a.watts) + "W 켜고 끄기");
+      btn.innerHTML =
+        '<span class="top"><span class="t-icon">'+icon(a.id,21)+'</span><span class="state">OFF</span></span>'+
+        '<span class="t-name">'+a.name+'</span>'+
+        '<span class="t-watts num">'+fmt(a.watts)+'W</span>'+
+        '<span class="t-effect">'+a.effect+'</span>';
+      btn.addEventListener("click", function(){ toggleAppliance(a.id); });
+      wrap.appendChild(btn);
+    });
+  }
+  function toggleAppliance(id){
+    if (!state || state.ending) return;
+    state.on[id] = !state.on[id];
+    beep(state.on[id] ? 560 : 380, 0.06, "sine", 0.025);
+    render();
+  }
+
+  /* ---------- 미니 자취방 장면 (정사각형) ---------- */
+  function renderStrip(load, ratio){
+    var ev = activeEvent(), warn = warnEvent();
+    var felt = feltTemp();
+    var mood = state.tripped ? "trip"
+      : state.heat >= 70 ? "panic"
+      : felt < 17.5 ? "cold"
+      : felt < 19 ? "chilly" : "comfy";
+    var heatBucket = Math.floor(state.heat/15);
+    var sig = [selectedAmps, state.on.heater, state.on.mat, state.on.pc, state.on.light,
+      state.heaterStandby, ev?ev.id:"", warn?warn.id:"", heatBucket, mood,
+      ratio>=1?"d":(ratio>=0.8?"c":"s"), state.tripped,
+      Math.round(outsideTemp(state.minute)), Math.round(state.indoor),
+      Math.floor(state.minute/30), Math.floor(state.taskProgress/TASK_TARGET*4)].join("|");
+    if (sig === state.stripSig) return;
+    state.stripSig = sig;
+
+    var heaterActive = heaterWatts() > 0;
+    var lampOn = state.on.light && !state.tripped;
+    var cable = (state.tripped || ratio >= 1 || state.heat >= 75) ? "#ff5c4d"
+              : (ratio >= 0.8 || state.heat >= 40) ? "#ff8a3d" : "#7590a8";
+    var wall = state.tripped ? "#101a26" : lampOn ? (heaterActive ? "#2b3549" : "#26364a") : "#1c2a3b";
+    var s = '<svg viewBox="0 0 560 560" role="img" aria-label="미니 자취방 장면">';
+    s += '<rect width="560" height="560" fill="'+wall+'"/>';
+    s += '<rect y="440" width="560" height="120" fill="#182635"/>';
+    s += '<g stroke="#22364c" stroke-width="3"><line x1="0" y1="472" x2="560" y2="472"/><line x1="0" y1="506" x2="560" y2="506"/><line x1="0" y1="538" x2="560" y2="538"/></g>';
+    s += '<rect y="434" width="560" height="8" fill="#31465e"/>';
+    s += '<ellipse cx="285" cy="508" rx="196" ry="34" fill="#22364c"/>';
+
+    /* 창문: 눈 내리는 한파 */
+    s += '<rect x="34" y="40" width="168" height="196" rx="8" fill="#0b1420"/>';
+    s += '<circle cx="168" cy="76" r="15" fill="#f2e3b3"/><circle cx="161" cy="70" r="13" fill="#0b1420" opacity=".3"/>';
+    s += '<rect x="48" y="168" width="38" height="68" fill="#16222f"/><rect x="98" y="150" width="30" height="86" fill="#131f2c"/><rect x="148" y="160" width="42" height="76" fill="#16222f"/>';
+    s += '<g fill="#ffb03a"><rect x="58" y="182" width="6" height="8"/><rect x="72" y="200" width="6" height="8"/><rect x="108" y="166" width="6" height="8"/><rect x="160" y="178" width="6" height="8"/></g>';
+    s += '<g fill="#e8f2f8"><circle class="snow" cx="66" cy="72" r="3"/><circle class="snow s2" cx="112" cy="58" r="2.4"/><circle class="snow s3" cx="150" cy="104" r="2.8"/><circle class="snow s2" cx="84" cy="122" r="2.2"/><circle class="snow" cx="182" cy="132" r="2.6"/><circle class="snow s3" cx="58" cy="146" r="2.4"/></g>';
+    s += '<rect x="34" y="40" width="168" height="196" rx="8" fill="none" stroke="#3d5a78" stroke-width="7"/>';
+    s += '<line x1="118" y1="40" x2="118" y2="236" stroke="#3d5a78" stroke-width="5"/><line x1="34" y1="138" x2="202" y2="138" stroke="#3d5a78" stroke-width="5"/>';
+    s += '<rect x="28" y="234" width="180" height="10" rx="4" fill="#31465e"/>';
+    s += '<text x="118" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#8fc7e8">바깥 '+Math.round(outsideTemp(state.minute))+'°C</text>';
+
+    /* 벽시계 */
+    var hourAngle = ((18 + state.minute/60) % 12) * 30, minAngle = (state.minute % 60) * 6;
+    s += '<circle cx="452" cy="78" r="31" fill="#e8edf1"/><circle cx="452" cy="78" r="31" fill="none" stroke="#31465e" stroke-width="5"/>';
+    s += '<g stroke="#24364a" stroke-width="4" stroke-linecap="round">'
+       + '<line x1="452" y1="78" x2="'+(452+15*Math.sin(hourAngle*Math.PI/180))+'" y2="'+(78-15*Math.cos(hourAngle*Math.PI/180))+'"/>'
+       + '<line x1="452" y1="78" x2="'+(452+22*Math.sin(minAngle*Math.PI/180))+'" y2="'+(78-22*Math.cos(minAngle*Math.PI/180))+'" stroke-width="3"/></g>';
+    s += '<circle cx="452" cy="78" r="3.5" fill="#ff8a3d"/>';
+
+    /* 실내 온도계 */
+    var thermoH = Math.max(8, Math.min(96, (state.indoor-8)/16*96));
+    s += '<rect x="234" y="56" width="16" height="112" rx="8" fill="#101c28" stroke="#3d5a78" stroke-width="2.5"/>';
+    s += '<rect x="238" y="'+(164-thermoH)+'" width="8" height="'+thermoH+'" rx="4" fill="'+(felt>=19?"#ff8a3d":"#7fb3d9")+'"/>';
+    s += '<circle cx="242" cy="176" r="13" fill="'+(felt>=19?"#ff8a3d":"#7fb3d9")+'"/>';
+    s += '<text x="242" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#a7bccf">'+state.indoor.toFixed(0)+'°C</text>';
+
+    /* 천장 조명 */
+    if (lampOn){
+      s += '<polygon points="252,66 308,66 392,330 168,330" fill="#ffc24d" opacity="'+(state.heat>=70?0.16:0.11)+'"'+(state.heat>=70?' class="lamp-flicker"':'')+'/>';
+    }
+    s += '<line x1="280" y1="0" x2="280" y2="42" stroke="#31465e" stroke-width="5"/>';
+    s += '<path d="M248 68 L264 40 L296 40 L312 68 Z" fill="#31465e"/>';
+    s += '<circle cx="280" cy="72" r="11" fill="'+(lampOn?"#ffd98a":"#5a6b7a")+'"'+(lampOn&&state.heat>=70?' class="lamp-flicker"':'')+'/>';
+    if (lampOn) s += '<circle cx="280" cy="72" r="24" fill="#ffc24d" opacity=".28"'+(state.heat>=70?' class="lamp-flicker"':'')+'/>';
+
+    /* 침대 + 전기장판 */
+    s += '<rect x="26" y="326" width="20" height="118" rx="8" fill="#31465e"/>';
+    s += '<rect x="26" y="396" width="242" height="44" rx="13" fill="#3d5a78"/>';
+    if (state.on.mat && !state.tripped){
+      s += '<rect x="34" y="388" width="226" height="16" rx="8" fill="#ff8a3d" opacity=".55" class="glow-pulse"/>';
+      s += '<path d="M48 396 c18-8 36 8 54 0 s36 8 54 0 s36 8 54 0 s30 6 42 0" fill="none" stroke="#ffb03a" stroke-width="3.5" stroke-linecap="round"/>';
+    }
+    s += '<rect x="42" y="368" width="66" height="30" rx="13" fill="#e8eef3"/>';
+    s += '<path d="M168 396 q52-16 100 0 l0 44 l-100 0 Z" fill="#4a6b8c"/>';
+    s += '<rect x="40" y="440" width="12" height="18" fill="#31465e"/><rect x="240" y="440" width="12" height="18" fill="#31465e"/>';
+    s += '<text x="82" y="430" font-size="13" font-weight="700" fill="'+(state.on.mat?"#ffb03a":"#7590a8")+'">전기장판</text>';
+
+    /* 히터 */
+    if (heaterActive){
+      s += '<ellipse cx="330" cy="402" rx="74" ry="64" fill="#ff8a3d" opacity=".17" class="glow-pulse"/>';
+      s += '<g fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round">'
+         + '<path class="heatwave" d="M310 330 q-7-13 0-24 q7-11 0-22"/>'
+         + '<path class="heatwave" d="M332 330 q-7-13 0-24 q7-11 0-22"/>'
+         + '<path class="heatwave" d="M354 330 q-7-13 0-24 q7-11 0-22"/></g>';
+    }
+    s += '<rect x="292" y="346" width="76" height="104" rx="13" fill="#24364a" stroke="#3d5a78" stroke-width="3"/>';
+    var coil = heaterActive ? "#ff8a3d" : (state.on.heater && state.heaterStandby ? "#ffc24d" : "#4a5f75");
+    s += '<g stroke="'+coil+'" stroke-width="7" stroke-linecap="round"><line x1="312" y1="364" x2="312" y2="424"/><line x1="330" y1="364" x2="330" y2="424"/><line x1="348" y1="364" x2="348" y2="424"/></g>';
+    if (heaterActive) s += '<g stroke="#ffb03a" stroke-width="3" stroke-linecap="round"><line x1="312" y1="364" x2="312" y2="424"/><line x1="330" y1="364" x2="330" y2="424"/><line x1="348" y1="364" x2="348" y2="424"/></g>';
+    s += '<rect x="302" y="450" width="14" height="12" fill="#31465e"/><rect x="344" y="450" width="14" height="12" fill="#31465e"/>';
+    if (state.on.heater && state.heaterStandby) s += '<text x="330" y="478" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffc24d">히터 대기</text>';
+
+    /* 책상 + PC */
+    s += '<rect x="398" y="354" width="140" height="12" rx="4" fill="#31465e"/>';
+    s += '<rect x="406" y="366" width="10" height="82" fill="#24364a"/><rect x="520" y="366" width="10" height="82" fill="#24364a"/>';
+    s += '<rect x="420" y="270" width="94" height="66" rx="7" fill="#101c28" stroke="#3d5a78" stroke-width="3"/>';
+    if (state.on.pc && !state.tripped){
+      s += '<rect x="427" y="277" width="80" height="52" rx="4" fill="#bfe3ff"/>';
+      s += '<g stroke="#3d7ab5" stroke-width="4" stroke-linecap="round"><line x1="436" y1="290" x2="478" y2="290"/><line x1="436" y1="302" x2="492" y2="302"/><line x1="436" y1="314" x2="464" y2="314"/></g>';
+      var taskW = Math.min(72, state.taskProgress/TASK_TARGET*72);
+      s += '<rect x="431" y="320" width="72" height="6" rx="3" fill="#dcecf7"/><rect x="431" y="320" width="'+taskW+'" height="6" rx="3" fill="#1f9d79"/>';
+    } else {
+      s += '<rect x="427" y="277" width="80" height="52" rx="4" fill="#16222f"/>';
+    }
+    s += '<rect x="458" y="336" width="18" height="18" fill="#31465e"/>';
+    s += '<rect x="432" y="342" width="70" height="9" rx="4" fill="#24364a"/>';
+    s += '<path d="M448 448 l0-52 M448 396 l44 0 M492 396 l0 52 M448 448 l-8 14 M492 448 l8 14" stroke="#3d5a78" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    s += '<rect x="442" y="386" width="56" height="13" rx="6" fill="#4a6b8c"/>';
+    s += '<text x="468" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="'+(state.on.pc?"#a8d4f5":"#7590a8")+'">PC</text>';
+
+    /* 사람 캐릭터 (침대에 앉아 있음) */
+    s += '<g'+(mood==="cold"?' class="shiver"':'')+'>';
+    s += '<path d="M132 388 L202 398 L206 448" fill="none" stroke="#31465e" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M118 392 L176 408 L172 450" fill="none" stroke="#24364a" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<ellipse cx="212" cy="452" rx="15" ry="7" fill="#e8edf1"/><ellipse cx="176" cy="454" rx="14" ry="7" fill="#d5dee7"/>';
+    if (mood === "cold" || mood === "chilly"){
+      s += '<path d="M110 302 Q150 282 190 302 L198 396 Q150 412 102 396 Z" fill="#7a4a6b"/>';
+      s += '<path d="M106 336 Q150 322 194 336 M104 368 Q150 354 196 368" fill="none" stroke="#96617f" stroke-width="6"/>';
+      s += '<path d="M118 344 L182 372 M182 344 L118 372" stroke="#5f3852" stroke-width="11" stroke-linecap="round"/>';
+    } else {
+      s += '<rect x="114" y="296" width="72" height="102" rx="25" fill="#d98a3d"/>';
+      if (mood === "trip"){
+        s += '<path d="M120 318 L88 272 M180 318 L214 270" stroke="#d98a3d" stroke-width="17" stroke-linecap="round"/>';
+        s += '<circle cx="86" cy="268" r="10" fill="#eec39e"/><circle cx="216" cy="266" r="10" fill="#eec39e"/>';
+      } else {
+        s += '<path d="M120 322 L146 362 M180 322 L168 360" stroke="#c47a33" stroke-width="16" stroke-linecap="round"/>';
+        s += '<rect x="146" y="350" width="26" height="22" rx="5" fill="#e8edf1"/>';
+        s += '<path d="M172 355 q12 6 0 13" fill="none" stroke="#e8edf1" stroke-width="4"/>';
+        if (mood === "comfy") s += '<path class="heatwave" d="M154 342 q-4-7 0-13 M164 342 q-4-7 0-13" fill="none" stroke="#a7bccf" stroke-width="3" stroke-linecap="round"/>';
+      }
+    }
+    s += '<circle cx="150" cy="260" r="35" fill="#eec39e"/>';
+    s += '<path d="M115 252 a35 35 0 0 1 70 0 q-18-15-35-13 q-17-2-35 13 Z" fill="#2b2f36"/>';
+    s += '<circle cx="116" cy="264" r="7" fill="#eec39e"/><circle cx="184" cy="264" r="7" fill="#eec39e"/>';
+    if (mood === "trip"){
+      s += '<circle cx="136" cy="262" r="7" fill="#fff"/><circle cx="164" cy="262" r="7" fill="#fff"/>';
+      s += '<circle cx="136" cy="263" r="3" fill="#24364a"/><circle cx="164" cy="263" r="3" fill="#24364a"/>';
+      s += '<ellipse cx="150" cy="284" rx="7" ry="9" fill="#8a4a3a"/>';
+      s += '<g stroke="#ffc24d" stroke-width="5" stroke-linecap="round"><line x1="204" y1="214" x2="204" y2="240"/></g><circle cx="204" cy="250" r="3.6" fill="#ffc24d"/>';
+    } else if (mood === "cold"){
+      s += '<path d="M128 256 l13 9 M141 256 l-13 9 M159 256 l13 9 M172 256 l-13 9" stroke="#24364a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<path d="M138 284 q6-6 12 0 q6 6 12 0" fill="none" stroke="#8a4a3a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<circle cx="124" cy="276" r="7" fill="#8fc7e8" opacity=".55"/><circle cx="176" cy="276" r="7" fill="#8fc7e8" opacity=".55"/>';
+      s += '<g fill="#dcecf7"><circle class="breath" cx="176" cy="286" r="6"/><circle class="breath" cx="186" cy="282" r="4.4" style="animation-delay:-.7s"/></g>';
+    } else if (mood === "chilly"){
+      s += '<circle cx="136" cy="262" r="3.4" fill="#24364a"/><circle cx="164" cy="262" r="3.4" fill="#24364a"/>';
+      s += '<line x1="140" y1="284" x2="160" y2="284" stroke="#8a4a3a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<g fill="#dcecf7"><circle class="breath" cx="174" cy="286" r="5"/></g>';
+    } else if (mood === "panic"){
+      s += '<circle cx="140" cy="262" r="3.6" fill="#24364a"/><circle cx="168" cy="262" r="3.6" fill="#24364a"/>';
+      s += '<path d="M128 250 l15 5 M176 250 l-15 5" stroke="#24364a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<path d="M140 286 q10-8 20 0" fill="none" stroke="#8a4a3a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<path d="M192 238 q8 12 0 18 q-8-6 0-18" fill="#8fc7e8"/>';
+    } else {
+      s += '<path d="M128 262 q8-8 16 0 M156 262 q8-8 16 0" fill="none" stroke="#24364a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<path d="M138 280 q12 11 24 0" fill="none" stroke="#8a4a3a" stroke-width="4" stroke-linecap="round"/>';
+      s += '<circle cx="124" cy="276" r="7" fill="#ffab8a" opacity=".6"/><circle cx="176" cy="276" r="7" fill="#ffab8a" opacity=".6"/>';
+    }
+    s += '</g>';
+
+    /* 벽면 콘센트 + 메인 전선 + 멀티탭 */
+    s += '<rect x="498" y="420" width="42" height="56" rx="9" fill="#24364a" stroke="#3d5a78" stroke-width="2.5"/>';
+    s += '<circle cx="519" cy="438" r="4" fill="#7590a8"/><circle cx="519" cy="458" r="4" fill="#7590a8"/>';
+    s += '<text x="512" y="412" text-anchor="middle" font-size="11.5" fill="#7590a8">벽면 콘센트</text>';
+    if (state.heat >= 55 && !state.tripped) s += '<ellipse cx="300" cy="512" rx="150" ry="30" fill="#ff5c4d" opacity="'+Math.min(.4,state.heat/260)+'" class="glow-pulse"/>';
+    s += '<path d="M498 462 C 462 492, 438 504, 410 508" fill="none" stroke="'+cable+'" stroke-width="8" stroke-linecap="round"/>';
+    var socketOrder = [
+      {id:"mat", x:214, label:"전기장판", color:"#39d0a5", from:"M250 424 C 238 458, 224 472, 214 490"},
+      {id:"heater", x:262, label:"히터", color:"#ff8a3d", from:"M322 452 C 306 472, 282 480, 262 490"},
+      {id:"pc", x:310, label:"PC", color:"#7fb3d9", from:"M440 380 C 420 440, 360 470, 310 490"},
+      {id:"light", x:358, label:"조명", color:"#ffc24d", from:""}
+    ];
+    socketOrder.forEach(function(sk){
+      if (state.on[sk.id] && sk.from) s += '<path d="'+sk.from+'" fill="none" stroke="'+sk.color+'" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+    });
+    s += '<text x="34" y="478" font-size="13" font-weight="700" fill="#a7bccf">멀티탭 '+selectedAmps+'A · 정격 '+fmt(rating())+'W</text>';
+    s += '<rect x="178" y="492" width="232" height="36" rx="18" fill="#e8edf1"/>';
+    s += '<rect x="178" y="492" width="232" height="36" rx="18" fill="none" stroke="'+(state.heat>=70&&!state.tripped?"#ff5c4d":"#b9c6d2")+'" stroke-width="'+(state.heat>=70?3.5:2)+'"/>';
+    socketOrder.forEach(function(sk){
+      var on = state.on[sk.id];
+      var standby = (sk.id === "heater" && on && state.heaterStandby);
+      s += '<circle cx="'+sk.x+'" cy="510" r="13" fill="#d5dee7"/>';
+      s += '<circle cx="'+(sk.x-5)+'" cy="510" r="2.8" fill="#8fa6ba"/><circle cx="'+(sk.x+5)+'" cy="510" r="2.8" fill="#8fa6ba"/>';
+      if (on){
+        s += '<rect x="'+(sk.x-10)+'" y="484" width="20" height="24" rx="6" fill="#354b63" stroke="'+(standby?"#ffc24d":sk.color)+'" stroke-width="3"/>';
+      }
+      s += '<text x="'+sk.x+'" y="548" text-anchor="middle" font-size="12.5" font-weight="'+(on?"700":"400")+'" fill="'+(on?"#eef4f8":"#7590a8")+'">'+sk.label+'</text>';
+    });
+    s += '<circle cx="394" cy="510" r="9" fill="#ffffff" stroke="#b9c6d2" stroke-width="2"/>';
+    s += '<circle cx="394" cy="510" r="4" fill="'+(state.tripped ? "#9db2c4" : (load>0 ? "#ff5c4d" : "#9db2c4"))+'"/>';
+    if (state.heat >= 55 && !state.tripped){
+      var smokeOp = Math.min(.9, state.heat/110);
+      s += '<g fill="none" stroke="#c8d4de" stroke-width="4" stroke-linecap="round" opacity="'+smokeOp+'">'
+         + '<path class="smoke" d="M262 486 q-6-12 0-22 q6-10 0-20"/>'
+         + '<path class="smoke s2" d="M306 486 q-6-12 0-22 q6-10 0-20"/></g>';
+    }
+
+    /* 조명/차단기 어둠 오버레이 */
+    if (state.tripped) s += '<rect width="560" height="560" fill="#050a12" opacity=".46"/>';
+    else if (!state.on.light) s += '<rect width="560" height="560" fill="#050a12" opacity=".3"/>';
+    else if (heaterActive) s += '<rect width="560" height="560" fill="#ff8a3d" opacity=".06"/>';
+
+    /* 돌발 이벤트: 룸메 + 가전 말풍선 */
+    if (ev || warn){
+      var e = ev || warn;
+      var accent = ev ? "#ff5c4d" : "#ff8a3d";
+      s += '<g'+(ev?' class="event-bob"':'')+' opacity="'+(ev?1:0.92)+'">';
+      s += '<circle cx="366" cy="158" r="18" fill="#e8b48f"/>';
+      s += '<path d="M348 156 a18 18 0 0 1 36 0 q-9-8-18-7 q-9-1-18 7 Z" fill="#4a3728"/>';
+      s += '<circle cx="359" cy="160" r="2.6" fill="#24364a"/><circle cx="373" cy="160" r="2.6" fill="#24364a"/>';
+      s += '<path d="M360 170 q6 5 12 0" fill="none" stroke="#8a4a3a" stroke-width="3" stroke-linecap="round"/>';
+      s += '<rect x="349" y="176" width="34" height="46" rx="13" fill="#6b5a9e"/>';
+      s += '<path d="M380 190 L404 178" stroke="#6b5a9e" stroke-width="11" stroke-linecap="round"/>';
+      s += '<text x="366" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c9bdf0">룸메</text>';
+      s += '<rect x="398" y="124" width="136" height="98" rx="16" fill="rgba(16,24,36,.92)" stroke="'+accent+'" stroke-width="3"'+(ev?"":' stroke-dasharray="7 6"')+'/>';
+      s += '<g transform="translate(446,132) scale(1.7)" fill="none" stroke="'+accent+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[e.id]+'</g>';
+      s += '<text x="466" y="196" text-anchor="middle" font-size="15" font-weight="800" fill="#eef4f8">'+e.short+' '+fmt(e.watts)+'W</text>';
+      s += '<text x="466" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="'+accent+'">'+(ev?"켜졌어요! 끌 수 없음":"곧 켜져요!")+'</text>';
+      s += '</g>';
+      if (ev){
+        s += '<rect x="376" y="466" width="20" height="24" rx="6" fill="#354b63" stroke="#ff5c4d" stroke-width="3.5"/>';
+        s += '<text x="386" y="458" text-anchor="middle" font-size="12" font-weight="800" fill="#ff8a80">'+e.short+'</text>';
+      }
+    }
+    s += '</svg>';
+    $("room-svg").innerHTML = s;
+  }
+
+  /* ---------- 팝 연출 (아슬아슬 / 한파 심화) ---------- */
+  var popTimer = null;
+  function showPop(big, sub){
+    var pop = $("pop-toast");
+    $("pop-big").textContent = big;
+    $("pop-sub").textContent = sub || "";
+    pop.classList.remove("show");
+    void pop.offsetWidth;
+    pop.classList.add("show");
+    if (popTimer) clearTimeout(popTimer);
+    popTimer = setTimeout(function(){ pop.classList.remove("show"); }, 1750);
+  }
+
+  /* ---------- 배너 ---------- */
+  function biggestOnName(){
+    if (heaterWatts() > 0) return "히터";
+    if (state.on.pc) return "PC";
+    if (state.on.mat) return "전기장판";
+    return null;
+  }
+  function renderBanner(load, ratio){
+    var banner = $("banner"), title = $("banner-title"), sub = $("banner-sub"),
+        badge = $("banner-badge"), bIcon = $("banner-icon");
+    var ev = activeEvent(), warn = warnEvent(), next = nextEvent();
+    banner.className = "banner";
+    badge.hidden = true;
+    var key = "idle", announce = null;
+
+    if (state.tripped){
+      banner.classList.add("active-ev");
+      bIcon.innerHTML = icon("warning",23);
+      title.textContent = "차단기가 떨어졌어요";
+      sub.textContent = "방이 어두워졌어요. 결과를 확인해 보세요.";
+      key = "tripped";
+    } else if (state.ending){
+      bIcon.innerHTML = icon("moon",23);
+      title.textContent = "자정이 됐어요";
+      sub.textContent = "한파인 밤을 버텨냈어요. 결과를 확인해 보세요.";
+      key = "finished";
+    } else if (ev){
+      banner.classList.add("active-ev");
+      if (ratio >= 1) banner.classList.add("pulse");
+      bIcon.innerHTML = icon(ev.id,23);
+      title.textContent = ev.active;
+      sub.textContent = fmt(ev.watts) + "W · 끌 수 없음 · " + (ratio >= 1 ? "정격 초과! 지금 바로 다른 가전을 끄세요!"
+        : ratio >= 0.8 ? "안전선 초과! 발열이 차오르고 있어요."
+        : "안전선 안에서 버티는 중이에요. 방심 금지!");
+      badge.hidden = false;
+      badge.textContent = "남은 " + (ev.at + ev.dur - state.minute) + "분";
+      key = "active:" + ev.id;
+      announce = ev.active + ". " + fmt(ev.watts) + "와트, 끌 수 없습니다.";
+    } else if (warn){
+      banner.classList.add("warn","pulse");
+      bIcon.innerHTML = icon(warn.id,23);
+      var projected = load + warn.watts;
+      var target = biggestOnName();
+      var secsLeft = Math.max(1, Math.ceil((warn.at - state.minute)/4));
+      title.textContent = "지금 꺼야 해요! " + warn.warn;
+      if (projected > rating()){
+        sub.textContent = fmt(warn.watts) + "W가 켜지면 정격 " + fmt(rating()) + "W 초과!" + (target ? " " + target + "부터 지금 끄세요!" : " 바로 끄세요!");
+      } else if (projected > safetyLine()){
+        sub.textContent = fmt(warn.watts) + "W가 켜지면 안전선 " + fmt(safetyLine()) + "W 초과!" + (target ? " " + target + "를 끄면 안전해요." : "");
+      } else {
+        sub.textContent = fmt(warn.watts) + "W · 지금 조합이면 안전선 안이에요. 그래도 방심 금지!";
+      }
+      badge.hidden = false;
+      badge.textContent = secsLeft + "초 뒤!";
+      key = "warn:" + warn.id;
+      announce = "지금 꺼야 해요. " + warn.warn + ". " + secsLeft + "초 뒤 " + fmt(warn.watts) + "와트가 강제로 켜집니다.";
+    } else if (next){
+      bIcon.innerHTML = icon("moon",23);
+      var cold = coldProgress(state.minute) > 0;
+      title.textContent = cold ? "한파 심화 중 · 바깥 " + Math.round(outsideTemp(state.minute)) + "°C"
+                                : "아직 돌발이 " + remainingEvents() + "번 남았어요";
+      sub.textContent = "언제 올지 몰라요. 예고는 단 3초, 뜨면 바로 끄세요.";
+      key = "idle:" + next.id + ":" + (cold ? "cold" : "calm");
+    } else {
+      bIcon.innerHTML = icon("moon",23);
+      title.textContent = "남은 돌발 이벤트는 없어요";
+      sub.textContent = "자정까지 따뜻함과 안전선을 지켜 보세요.";
+      key = "idle:none";
+    }
+
+    if (key !== state.bannerKey){
+      var prev = state.bannerKey;
+      state.bannerKey = key;
+      if (announce && state.running) $("live-region").textContent = announce;
+      if (state.running && key.indexOf("warn:") === 0){
+        beep(740, 0.11, "sine", 0.045); beep(740, 0.11, "sine", 0.045, 0.16);
+        vibrate(40);
+      }
+      if (state.running && key.indexOf("active:") === 0 && prev.indexOf("warn:") === 0){
+        beep(520, 0.1, "triangle", 0.04);
+      }
+    }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(){
+    var load = currentLoad();
+    var ratio = load / rating();
+    var felt = feltTemp();
+    var cost = costWon();
+
+    $("clock").textContent = clockText(Math.min(state.minute, TOTAL_MIN));
+    var outT = Math.round(outsideTemp(state.minute));
+    $("outside-label").textContent = "자정까지 버티기 · 바깥 " + outT + "°C" + (coldProgress(state.minute) > 0 ? " · 한파 심화" : "");
+    $("room-caption-right").textContent = "바깥 " + outT + "°C · 실내 " + state.indoor.toFixed(1) + "°C";
+    document.body.classList.toggle("heat-danger", state.heat >= 70 && !state.tripped && state.running);
+    document.body.classList.toggle("heat-critical", state.heat >= 88 && !state.tripped && state.running);
+    $("night-fill").style.width = (Math.min(state.minute, TOTAL_MIN)/TOTAL_MIN*100) + "%";
+    $("stat-indoor").textContent = state.indoor.toFixed(1) + "°C";
+    $("stat-felt").textContent = felt.toFixed(1) + "°C";
+    var feltCard = $("stat-felt-card");
+    feltCard.classList.toggle("felt-ok", felt >= 19);
+    feltCard.classList.toggle("felt-cold", felt < 19);
+    $("stat-cost").textContent = fmt(cost) + "원";
+    $("stat-cost-card").classList.toggle("over", cost > BUDGET);
+    var left = Math.max(0, TOTAL_MIN - state.minute);
+    $("stat-left").textContent = Math.floor(left/60) + ":" + (left%60<10?"0":"") + (left%60);
+
+    var status = ratio >= 1 ? "danger" : (ratio >= 0.8 ? "caution" : "safe");
+    var pill = $("load-pill");
+    pill.className = "pill " + status;
+    pill.textContent = status === "danger" ? "위험 · 정격 초과" : status === "caution" ? "주의 · 안전선 초과" : "안전";
+    $("load-watts").textContent = fmt(load) + "W";
+    $("load-pct").textContent = "(" + Math.round(ratio*100) + "%)";
+    var loadFill = $("load-fill");
+    loadFill.style.width = Math.min(ratio/1.25, 1)*100 + "%";
+    loadFill.style.background = status === "danger" ? "var(--red)" : status === "caution" ? "var(--amber)" : "var(--teal)";
+    $("load-meter").setAttribute("aria-valuenow", Math.round(ratio*100));
+    $("scale-safety").textContent = "안전선 " + fmt(safetyLine());
+    $("scale-rating").textContent = "정격 " + fmt(rating());
+
+    $("heat-pct").textContent = Math.round(state.heat);
+    var heatFill = $("heat-fill");
+    heatFill.style.width = Math.min(state.heat,100) + "%";
+    heatFill.style.background = state.heat >= 65 ? "var(--red)" : state.heat >= 32 ? "var(--amber)" : "var(--teal)";
+    var heatBar = $("heat-bar");
+    heatBar.setAttribute("aria-valuenow", Math.round(state.heat));
+    heatBar.classList.toggle("danger", state.heat >= 70);
+    var comboChip = $("combo-chip");
+    if (state.comboLevel > 0 || state.comboTicks > 4){
+      comboChip.classList.add("show");
+      comboChip.innerHTML = "안전선 콤보 <strong>x" + Math.max(1, state.comboLevel) + "</strong>"
+        + (state.comboBonus > 0 ? " · 보너스 +" + state.comboBonus.toFixed(1) + "점" : " · 유지하면 보너스");
+    } else if (state.nearMissBonus > 0){
+      comboChip.classList.add("show");
+      comboChip.innerHTML = "아슬아슬 보너스 <strong>+" + state.nearMissBonus.toFixed(1) + "점</strong> · " + state.nearMissCount + "회 탈출";
+    } else {
+      comboChip.classList.remove("show");
+    }
+
+    APPLIANCES.forEach(function(a){
+      var card = $("toggle-" + a.id);
+      var on = state.on[a.id];
+      var standby = (a.id === "heater" && on && state.heaterStandby);
+      card.classList.toggle("on", on && !standby);
+      card.classList.toggle("standby", standby);
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+      card.querySelector(".state").textContent = standby ? "온도조절 대기" : (on ? "ON" : "OFF");
+      var wattsEl = card.querySelector(".t-watts");
+      wattsEl.textContent = standby ? fmt(a.watts) + "W → 지금 0W" : fmt(a.watts) + "W";
+      var effectEl = card.querySelector(".t-effect");
+      if (a.id === "heater"){
+        effectEl.textContent = standby ? "22°C · 식으면 재가동"
+          : on ? "실내온도를 올려요" : "켜면 실내온도 ↑";
+      } else if (a.id === "pc"){
+        effectEl.textContent = (on && !state.on.light) ? "과제 진행 · 조명 꺼져 느림"
+          : on ? "과제 진행 중" : "켜면 과제 진행";
+      } else if (a.id === "mat"){
+        effectEl.textContent = on ? "체감 +2°C 중" : "체감 +2°C · 가성비";
+      }
+    });
+
+    var taskPct = Math.min(100, state.taskProgress / TASK_TARGET * 100);
+    $("task-pct").textContent = Math.round(taskPct) + "%";
+    $("task-fill").style.width = taskPct + "%";
+    $("task-note").textContent = taskPct >= 100 ? "과제 완료! 이제 PC를 꺼서 안전과 절약을 챙기세요."
+      : state.on.pc ? "과제가 진행 중이에요. 히터가 쉴 때 켜 두면 안전해요."
+      : "PC를 켜 두면 과제가 진행돼요. 히터와 같이 켜면 안전선을 넘어요.";
+
+    renderStrip(load, ratio);
+    renderBanner(load, ratio);
+  }
+
+  /* ---------- 틱 (게임 1분) ---------- */
+  function tick(){
+    if (!state.running || state.paused || state.ending) return;
+    state.tickCount++;
+
+    /* 예고 카운트다운 비프 (3→2→1, 점점 높게) */
+    var warnNow = warnEvent();
+    if (warnNow){
+      var secs = Math.max(1, Math.ceil((warnNow.at - state.minute)/4));
+      if (secs !== state.warnSecond){
+        state.warnSecond = secs;
+        beep(secs === 1 ? 1180 : secs === 2 ? 980 : 820, 0.09, "square", 0.028);
+        if (secs === 1) vibrate(35);
+      }
+    } else {
+      state.warnSecond = -1;
+    }
+
+    /* 한파 심화 시작 알림 */
+    if (!state.coldSnapAnnounced && state.minute >= 240){
+      state.coldSnapAnnounced = true;
+      showPop("한파 심화!", "바깥 기온이 -14°C까지 떨어져요. 방이 빨리 식어요.");
+      beep(440, 0.16, "triangle", 0.05); beep(349, 0.22, "triangle", 0.05, 0.18);
+      vibrate([60,40,60]);
+      $("live-region").textContent = "한파 심화. 바깥 기온이 영하 14도까지 떨어집니다.";
+    }
+
+    /* 히터 온도조절: 22°C 도달 시 대기, 21.2°C 이하에서 재가동 */
+    if (state.indoor >= 22) state.heaterStandby = true;
+    if (state.indoor <= 21.2) state.heaterStandby = false;
+
+    var load = currentLoad();
+    var ratio = load / rating();
+
+    /* 부하·발열 모델 (위험 구간은 더 빠르게, 예고 때 히터를 끄면 생존 가능) */
+    if (ratio < 0.8) state.heat = Math.max(0, state.heat - 5/4);
+    else if (ratio <= 1) { state.heat += 3/4; state.caution++; }
+    else { state.heat += ((ratio - 1) * 52 + 7) / 4; state.danger++; }
+    state.maxHeat = Math.max(state.maxHeat, state.heat);
+
+    /* 아슬아슬: 발열 80 이상에서 안전 구간으로 복귀하면 보너스 */
+    if (state.heat >= 80) state.nearMissArmed = true;
+    if (state.heat < 55) { state.heatWarned70 = false; state.heatWarned85 = false; }
+    if (state.nearMissArmed && ratio < 0.8 && state.heat < 100){
+      state.nearMissArmed = false;
+      state.nearMissCount++;
+      var nmGain = Math.min(2, Math.max(0, 6 - state.nearMissBonus));
+      state.nearMissBonus += nmGain;
+      showPop("아슬아슬!", "발열 " + Math.round(state.heat) + "에서 탈출" + (nmGain > 0 ? " · 안전 보너스 +" + nmGain + "점" : ""));
+      beep(880, 0.1, "sine", 0.05); beep(1175, 0.16, "sine", 0.05, 0.1);
+      vibrate([40,30,70]);
+      $("live-region").textContent = "아슬아슬하게 탈출했어요. 안전 보너스를 받았어요.";
+    }
+
+    /* 안전선 콤보: 정격의 76~86% 유지 시 쌓임 */
+    if (ratio >= 0.76 && ratio <= 0.86 && load > 0){
+      state.comboTicks++;
+      var newLevel = Math.min(5, Math.floor(state.comboTicks / 16));
+      if (newLevel > state.comboLevel){
+        state.comboLevel = newLevel;
+        var cGain = Math.min(0.5, Math.max(0, 4 - state.comboBonus));
+        state.comboBonus += cGain;
+        beep(660 + newLevel * 90, 0.09, "sine", 0.04);
+        if (newLevel >= 2) showPop("안전선 콤보 x" + newLevel, "아슬아슬한 줄타기 · 보너스 +" + state.comboBonus.toFixed(1) + "점");
+      }
+    } else {
+      state.comboTicks = 0;
+      state.comboLevel = 0;
+    }
+
+    /* 발열 경고: 70부터 맥동 경고음·진동, 뜨거울수록 빨라짐 */
+    if (state.heat >= 70 && !state.heatWarned70){
+      state.heatWarned70 = true;
+      vibrate(70);
+      $("live-region").textContent = "전선 발열이 70을 넘었어요. 바로 부하를 줄이세요.";
+    }
+    if (state.heat >= 85 && !state.heatWarned85){
+      state.heatWarned85 = true;
+      vibrate([80,40,80]);
+    }
+    if (state.heat >= 70){
+      var alarmEvery = state.heat >= 90 ? 2 : state.heat >= 80 ? 3 : 4;
+      if (state.tickCount - state.lastAlarmTick >= alarmEvery){
+        state.lastAlarmTick = state.tickCount;
+        beep(760 + state.heat * 5, 0.07, "square", 0.03);
+        if (state.heat >= 90) vibrate(25);
+      }
+    }
+
+    /* 온도 모델 (22시 이후 한파 심화로 더 빨리 식음) */
+    if (heaterWatts() > 0) { state.indoor += 0.14; state.heaterMin++; }
+    var coolCoeff = 0.0025 + 0.0007 * coldProgress(state.minute);
+    state.indoor -= coolCoeff * (state.indoor - outsideTemp(state.minute));
+    if (feltTemp() >= 19) state.warm++;
+    if (state.on.mat) state.matMin++;
+    if (state.on.pc){
+      state.pcMin++;
+      state.taskProgress += state.on.light ? 1 : 0.5;
+    }
+
+    /* 요금: kWh × 150원 가정 */
+    state.kwh += load / 1000 / 60;
+    if (load > state.peak){ state.peak = load; state.peakMinute = state.minute; }
+    state.history.push({m: state.minute, load: load});
+
+    var isDanger = ratio > 1;
+    if (isDanger && !state.wasDanger){
+      beep(196, 0.18, "sawtooth", 0.035);
+      vibrate(60);
+    }
+    state.wasDanger = isDanger;
+
+    state.minute++;
+
+    if (state.heat >= 100){
+      state.heat = 100;
+      state.tripped = true;
+      state.tripMinute = state.minute;
+      endGame();
+    } else if (state.minute >= TOTAL_MIN){
+      endGame();
+    }
+    render();
+  }
+
+  function startLoop(){
+    stopLoop();
+    timer = setInterval(tick, TICK_MS);
+  }
+  function stopLoop(){
+    if (timer){ clearInterval(timer); timer = null; }
+  }
+
+  function startGame(){
+    ensureAudio();
+    resetState();
+    state.running = true;
+    document.body.classList.remove("heat-danger","heat-critical");
+    $("pop-toast").classList.remove("show");
+    $("paused-veil").classList.remove("show");
+    $("btn-pause").innerHTML = icon("pause",20);
+    $("btn-pause").setAttribute("aria-label","일시정지");
+    showScreen("screen-game");
+    render();
+    startLoop();
+    $("live-region").textContent = "게임 시작. 체감온도 19도 이상을 유지하며 자정까지 버티세요.";
+  }
+
+  function endGame(){
+    state.ending = true;
+    state.running = false;
+    document.body.classList.remove("heat-danger","heat-critical");
+    stopLoop();
+    if (state.tripped){
+      beep(392,0.16,"triangle",0.05); beep(262,0.18,"triangle",0.05,0.15); beep(196,0.3,"triangle",0.05,0.32);
+      vibrate([200,80,200]);
+      $("live-region").textContent = "차단기가 떨어졌어요.";
+    } else {
+      beep(523,0.14,"sine",0.045); beep(659,0.14,"sine",0.045,0.14); beep(784,0.24,"sine",0.045,0.28);
+      vibrate(80);
+      $("live-region").textContent = "자정까지 버텼어요.";
+    }
+    render();
+    setTimeout(showResult, 1200);
+  }
+
+  /* ---------- 점수 ---------- */
+  function computeScore(){
+    var warmth = 40 * state.warm / TOTAL_MIN;
+    var bonus = state.nearMissBonus + state.comboBonus;
+    var safety = Math.min(40, Math.max(0, 40 - state.caution*0.08 - state.danger*0.8 - (state.tripped ? 25 : 0) + bonus));
+    var cost = costWon();
+    var saving = 20 * Math.max(0, Math.min(1, (1500 - cost) / 700));
+    var total = warmth + safety + saving;
+    var grade = total >= 88 ? "S" : total >= 74 ? "A" : total >= 52 ? "B" : "C";
+    var capNote = "";
+    var warmRatio = state.warm / TOTAL_MIN;
+    if (warmRatio < 0.35 && grade !== "C"){
+      grade = "C";
+      capNote = "체감 19°C를 지킨 시간이 35% 미만이라 등급이 C로 제한됐어요.";
+    } else if (warmRatio < 0.6 && (grade === "S" || grade === "A")){
+      grade = "B";
+      capNote = "체감 19°C를 지킨 시간이 60% 미만이라 등급이 B로 제한됐어요.";
+    }
+    var names = {S:"한파 생존왕", A:"따뜻한 자취생", B:"아슬아슬", C:"차단기 헌터"};
+    return {warmth:warmth, safety:safety, saving:saving, total:total, grade:grade,
+            gradeName:names[grade], cost:cost, capNote:capNote, warmRatio:warmRatio, bonus:bonus};
+  }
+
+  function coachTips(score){
+    var tips = [];
+    if (state.tripped){
+      tips.push("<strong>차단기가 떨어진 순간</strong> 최고 부하는 " + fmt(state.peak) + "W였어요. 전열기구는 멀티탭이 아니라 벽면 단독 콘센트가 원칙이에요.");
+    } else if (state.danger > 0){
+      tips.push("정격을 넘긴 시간이 <strong>" + state.danger + "분</strong> 있었어요. 예고가 뜨면 히터부터 꺼두는 습관이 안전 점수를 지켜요.");
+    }
+    if (state.caution >= 40){
+      tips.push("안전선 초과(주의) 구간이 <strong>" + state.caution + "분</strong>으로 길었어요. PC와 히터를 동시에 켜는 시간을 줄여 보세요.");
+    }
+    if (score.cost > 1050){
+      tips.push("요금이 <strong>" + fmt(score.cost) + "원</strong>으로 높았어요. 실내를 22°C까지 올리기보다 17~18°C + 전기장판(체감 +2°C)이 훨씬 싸게 따뜻해요.");
+    }
+    if (!state.tripped && score.warmRatio < 0.75){
+      tips.push("추운 시간이 길었어요. 초반에 히터와 전기장판을 같이 켜서 체감 19°C를 먼저 확보해 보세요.");
+    }
+    if (state.matMin < 200){
+      tips.push("전기장판은 <strong>120W로 체감 +2°C</strong>를 주는 가성비템이에요. 히터 1,500W보다 먼저 켜는 게 이득이에요.");
+    }
+    if (state.taskProgress >= TASK_TARGET){
+      tips.push("PC 과제까지 완료했어요. 히터가 온도조절로 쉬는 틈을 노린 운영이 좋았어요.");
+    } else if (state.pcMin > 0 && state.taskProgress < TASK_TARGET){
+      tips.push("과제는 " + Math.round(state.taskProgress/TASK_TARGET*100) + "%에서 멈췄어요. 히터가 대기 중일 때 PC를 켜면 안전선 안에서 진행할 수 있어요.");
+    }
+    if (!state.tripped && state.danger === 0 && state.caution < 40){
+      tips.push("안전선을 거의 넘기지 않았어요. 실제 방에서도 이 조합이면 전선이 달아오를 일이 적어요.");
+    }
+    if (state.nearMissCount > 0){
+      tips.push("발열 80 이상에서 <strong>" + state.nearMissCount + "번</strong> 아슬아슬하게 빠져나왔어요. 실제 방에선 그 전에 끄는 게 정답이에요.");
+    }
+    if (state.comboBonus >= 1){
+      tips.push("안전선 콤보 보너스를 <strong>+" + state.comboBonus.toFixed(1) + "점</strong> 챙겼어요. 안전선 근처 줄타기는 게임에서만 하세요.");
+    }
+    if (selectedAmps === 16){
+      tips.push("16A 고용량이라 여유가 있었어요. 그래도 안전선 80% 습관은 어떤 멀티탭에서든 통하는 원칙이에요.");
+    }
+    var generic = [
+      "실제 방에서는 <strong>멀티탭 정격 라벨</strong>부터 확인해 보세요. 안전선은 정격의 80%예요.",
+      "히터·포트·드라이어 같은 전열기구는 <strong>벽면 단독 콘센트</strong>에 꽂는 게 원칙이에요.",
+      "플러그가 뜨겁거나 전선이 눌려 있으면 과부하 신호예요. 바로 분리해 주세요."
+    ];
+    for (var i=0; tips.length < 3 && i < generic.length; i++) tips.push(generic[i]);
+    return tips.slice(0,3);
+  }
+
+  /* ---------- 부하 그래프 ---------- */
+  function buildGraph(){
+    var compact = window.innerWidth < 640;
+    var W = compact ? 440 : 720, H = compact ? 312 : 296, L = compact ? 50 : 58, R = 14, T = 50, B = 36;
+    var fs = 13;
+    var plotW = W - L - R, plotH = H - T - B;
+    var yMax = Math.max(rating()*1.25, state.peak*1.12);
+    function x(m){ return L + (m/TOTAL_MIN)*plotW; }
+    function y(w){ return T + plotH - (w/yMax)*plotH; }
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="시간대별 멀티탭 부하 그래프">';
+    /* 격자 + y축 */
+    [0, safetyLine(), rating()].forEach(function(w){
+      s += '<line x1="'+L+'" y1="'+y(w)+'" x2="'+(W-R)+'" y2="'+y(w)+'" stroke="#2a3d52" stroke-width="1"/>';
+      s += '<text x="'+(L-7)+'" y="'+(y(w)+4)+'" text-anchor="end" font-size="'+fs+'" fill="#7590a8">'+fmt(w)+'</text>';
+    });
+    /* 안전선 / 정격 */
+    s += '<line x1="'+L+'" y1="'+y(safetyLine())+'" x2="'+(W-R)+'" y2="'+y(safetyLine())+'" stroke="#39d0a5" stroke-width="1.8" stroke-dasharray="7 5"/>';
+    s += '<line x1="'+L+'" y1="'+y(rating())+'" x2="'+(W-R)+'" y2="'+y(rating())+'" stroke="#ff5c4d" stroke-width="1.8" stroke-dasharray="7 5"/>';
+    s += '<text x="'+(W-R)+'" y="'+(y(safetyLine())-6)+'" text-anchor="end" font-size="'+fs+'" font-weight="700" fill="#39d0a5">안전선 '+fmt(safetyLine())+'W</text>';
+    s += '<text x="'+(W-R)+'" y="'+(y(rating())-6)+'" text-anchor="end" font-size="'+fs+'" font-weight="700" fill="#ff8a80">정격 '+fmt(rating())+'W</text>';
+    /* 이벤트 마커 */
+    state.events.forEach(function(e, ei){
+      if (state.history.length && e.at > state.history[state.history.length-1].m + 1) return;
+      s += '<line x1="'+x(e.at)+'" y1="'+T+'" x2="'+x(e.at)+'" y2="'+(T+plotH)+'" stroke="#354b63" stroke-width="1.2" stroke-dasharray="3 4"/>';
+      s += '<text x="'+x(e.at)+'" y="'+(T-9-(ei%2)*17)+'" text-anchor="middle" font-size="'+fs+'" fill="#a7bccf">'+e.short+'</text>';
+    });
+    /* 부하 곡선 (계단형) */
+    if (state.history.length){
+      var d = "M"+x(state.history[0].m)+" "+y(state.history[0].load);
+      for (var i=1;i<state.history.length;i++){
+        d += " L"+x(state.history[i].m)+" "+y(state.history[i-1].load);
+        d += " L"+x(state.history[i].m)+" "+y(state.history[i].load);
+      }
+      var lastM = state.history[state.history.length-1].m;
+      d += " L"+x(Math.min(lastM+1,TOTAL_MIN))+" "+y(state.history[state.history.length-1].load);
+      s += '<path d="'+d+'" fill="none" stroke="#ff8a3d" stroke-width="2.6" stroke-linejoin="round"/>';
+      /* 위험 구간 표시 */
+      state.history.forEach(function(p){
+        if (p.load > rating()){
+          s += '<circle cx="'+x(p.m)+'" cy="'+y(p.load)+'" r="3.4" fill="#ff5c4d"/>';
+        } else if (p.load > safetyLine()){
+          s += '<circle cx="'+x(p.m)+'" cy="'+y(p.load)+'" r="2.6" fill="#ffc24d"/>';
+        }
+      });
+      /* 최고 부하 */
+      var px = x(state.peakMinute), py = y(state.peak);
+      var anchor = px > W-190 ? "end" : "start";
+      var tx = anchor === "end" ? px-9 : px+9;
+      s += '<circle cx="'+px+'" cy="'+py+'" r="5" fill="#eef4f8" stroke="#ff8a3d" stroke-width="2.5"/>';
+      s += '<text x="'+tx+'" y="'+(py < T+36 ? py+26 : py-10)+'" text-anchor="'+anchor+'" font-size="'+(fs+1.5)+'" font-weight="700" fill="#eef4f8">최고 '+fmt(state.peak)+'W · '+clockText(state.peakMinute)+'</text>';
+      if (state.tripped){
+        var ex = x(Math.min(state.tripMinute,TOTAL_MIN));
+        s += '<g stroke="#ff5c4d" stroke-width="3.4" stroke-linecap="round">'
+           + '<line x1="'+(ex-7)+'" y1="'+(y(state.history[state.history.length-1].load)-7)+'" x2="'+(ex+7)+'" y2="'+(y(state.history[state.history.length-1].load)+7)+'"/>'
+           + '<line x1="'+(ex+7)+'" y1="'+(y(state.history[state.history.length-1].load)-7)+'" x2="'+(ex-7)+'" y2="'+(y(state.history[state.history.length-1].load)+7)+'"/></g>';
+      }
+    }
+    /* x축 */
+    [0,120,240,360].forEach(function(m){
+      var anchor = m===0 ? "start" : m===360 ? "end" : "middle";
+      s += '<text x="'+x(m)+'" y="'+(H-10)+'" text-anchor="'+anchor+'" font-size="'+fs+'" fill="#7590a8">'+clockText(m)+'</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------- 결과 ---------- */
+  var lastScore = null;
+  function showResult(){
+    var score = computeScore();
+    lastScore = score;
+    var shareBtn = $("btn-share");
+    shareBtn.textContent = "결과 공유하고 친구에게 도전장 보내기";
+    var letter = $("grade-letter");
+    letter.textContent = score.grade;
+    letter.className = "grade-letter display g" + score.grade;
+    $("grade-name").textContent = score.gradeName;
+    $("grade-score").textContent = Math.round(score.total) + "점";
+
+    var summary;
+    if (state.tripped){
+      summary = "<strong>" + clockText(Math.min(state.tripMinute,TOTAL_MIN)) + "</strong>에 차단기가 떨어졌어요. "
+        + "최고 부하는 <strong>" + fmt(state.peak) + "W</strong>(정격의 " + Math.round(state.peak/rating()*100) + "%)였고, "
+        + "체감 19°C를 지킨 시간은 <strong>" + state.warm + "분</strong>이에요.";
+    } else {
+      summary = "자정까지 버텼어요. 최고 부하 <strong>" + fmt(state.peak) + "W</strong>, "
+        + "체감 19°C 유지 <strong>" + state.warm + "분</strong>, 요금 <strong>" + fmt(score.cost) + "원</strong>으로 밤을 마쳤어요.";
+    }
+    if (score.capNote) summary += " " + score.capNote;
+    $("grade-summary").innerHTML = summary;
+
+    var taskPct = Math.min(100, Math.round(state.taskProgress/TASK_TARGET*100));
+    $("result-chips").innerHTML =
+      "<li>멀티탭 <strong>" + selectedAmps + "A</strong></li>"
+      + "<li>최고 부하 <strong>" + fmt(state.peak) + "W</strong></li>"
+      + "<li>요금 <strong>" + fmt(score.cost) + "원</strong> / 예산 800원</li>"
+      + "<li>최대 발열 <strong>" + Math.min(100, Math.round(state.maxHeat)) + "</strong> / 100</li>"
+      + (state.nearMissCount > 0 ? "<li>아슬아슬 탈출 <strong>" + state.nearMissCount + "회</strong></li>" : "")
+      + (score.bonus > 0 ? "<li>보너스 <strong>+" + score.bonus.toFixed(1) + "점</strong></li>" : "")
+      + "<li>과제 진행 <strong>" + taskPct + "%</strong></li>";
+
+    var rows = [
+      {name:"따뜻함", score:score.warmth, max:40, color:"var(--orange)",
+       sub:"체감 19°C 이상 " + state.warm + "분 / 360분 (" + Math.round(score.warmRatio*100) + "%)"},
+      {name:"안전", score:score.safety, max:40, color: score.safety >= 30 ? "var(--teal)" : score.safety >= 18 ? "var(--amber)" : "var(--red)",
+       sub:"주의(안전선 초과) " + state.caution + "분 · 위험(정격 초과) " + state.danger + "분" + (state.tripped ? " · 차단기 트립" : "")
+         + (score.bonus > 0 ? " · 아슬아슬/콤보 보너스 +" + score.bonus.toFixed(1) + "점 포함 (상한 40점)" : "")},
+      {name:"절약", score:score.saving, max:20, color:"var(--amber)",
+       sub:"요금 " + fmt(score.cost) + "원 · 예산 800원 " + (score.cost <= BUDGET ? "안에서 지켰어요" : fmt(score.cost-BUDGET) + "원 초과") + " (800원 이하 만점, 1,500원에서 0점)"}
+    ];
+    $("breakdown").innerHTML = rows.map(function(r){
+      return '<div class="break-row">'
+        + '<div class="break-head"><span class="b-name">'+r.name+'</span>'
+        + '<span class="b-score"><strong class="num">'+r.score.toFixed(1)+'</strong> / '+r.max+'점</span></div>'
+        + '<div class="break-track"><i style="width:'+(r.score/r.max*100)+'%;background:'+r.color+'"></i></div>'
+        + '<div class="break-sub">'+r.sub+'</div></div>';
+    }).join("");
+
+    $("graph").innerHTML = buildGraph();
+    $("graph-note").textContent = state.danger > 0
+      ? "가장 위험했던 순간은 " + clockText(state.peakMinute) + ", " + fmt(state.peak) + "W(정격의 " + Math.round(state.peak/rating()*100) + "%)였어요. 빨간 점이 정격을 넘긴 구간이에요."
+      : state.caution > 0
+        ? "정격은 넘기지 않았지만 안전선을 넘긴 구간(노란 점)이 " + state.caution + "분 있었어요."
+        : "안전선을 한 번도 넘기지 않았어요. 전선이 달아오를 틈이 없었네요.";
+
+    $("coach-list").innerHTML = coachTips(score).map(function(t, i){
+      return '<li><span class="n">'+(i+1)+'</span><span>'+t+'</span></li>';
+    }).join("");
+
+    showScreen("screen-result");
+    $("btn-again").focus({preventScroll:true});
+  }
+
+  /* ---------- 공유 / 도전장 ---------- */
+  function shareText(){
+    var grade = lastScore ? lastScore.grade : "A";
+    var score = lastScore ? Math.round(lastScore.total) : 0;
+    return "자취방 한파 챌린지 " + grade + "등급 " + score + "점. 너는 차단기 안 떨어뜨리고 버틸 수 있어?";
+  }
+  function shareUrl(){
+    /* 앱 안 iframe에서는 내부 주소가 공유되지 않게 문구만 공유하고,
+       배포된 페이지(최상위 창)에서는 도전장 파라미터가 붙은 URL을 공유해요. */
+    try { if (window.self !== window.top) return ""; } catch(e){ return ""; }
+    var grade = lastScore ? lastScore.grade : "A";
+    var score = lastScore ? Math.round(lastScore.total) : 0;
+    var base = window.location.href.split("#")[0].split("?")[0];
+    return base + "?grade=" + encodeURIComponent(grade) + "&score=" + score;
+  }
+  function copyToClipboard(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+      return;
+    }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(ok);
+    } catch(e){ done(false); }
+  }
+  function shareResult(){
+    var btn = $("btn-share");
+    var text = shareText(), url = shareUrl();
+    var payload = url ? text + " " + url : text;
+    if (navigator.share){
+      var shareData = {title:"꽂아도 돼? 자취방 한파 챌린지", text:text};
+      if (url) shareData.url = url;
+      navigator.share(shareData).then(function(){
+        btn.textContent = "공유했어요! 친구의 도전을 기다려 보세요";
+      }, function(err){
+        if (err && err.name === "AbortError") return;
+        copyToClipboard(payload, function(ok){
+          btn.textContent = ok ? "공유 문구가 복사됐어요. 붙여넣어 보내세요" : "복사에 실패했어요. 다시 눌러 보세요";
+        });
+      });
+    } else {
+      copyToClipboard(payload, function(ok){
+        btn.textContent = ok ? "공유 문구가 복사됐어요. 붙여넣어 보내세요" : "복사에 실패했어요. 다시 눌러 보세요";
+      });
+    }
+  }
+  function showChallenge(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var grade = (params.get("grade") || "").toUpperCase();
+      var score = parseInt(params.get("score"), 10);
+      if (["S","A","B","C"].indexOf(grade) === -1 || isNaN(score)) return;
+      score = Math.max(0, Math.min(100, score));
+      $("challenge-grade").textContent = grade;
+      $("challenge-text").innerHTML = "친구가 <strong>" + grade + "등급 " + score + "점</strong>에 도전했어요. "
+        + "차단기 안 떨어뜨리고 이길 수 있어요?";
+      $("challenge-banner").classList.add("show");
+      $("btn-start").textContent = "도전 받아서 90초 버티기 시작";
+    } catch(e){}
+  }
+
+  /* ---------- 컨트롤 ---------- */
+  function setPaused(p){
+    if (!state || state.ending) return;
+    state.paused = p;
+    $("paused-veil").classList.toggle("show", p);
+    $("btn-pause").innerHTML = icon(p ? "play" : "pause", 20);
+    $("btn-pause").setAttribute("aria-label", p ? "계속하기" : "일시정지");
+    if (!p) ensureAudio();
+  }
+
+  function init(){
+    resetState();
+    buildToggles();
+    document.querySelectorAll("[data-icon]").forEach(function(el){
+      el.innerHTML = icon(el.getAttribute("data-icon"), 15);
+    });
+    $("btn-sound").innerHTML = icon("soundOn",20);
+    $("btn-pause").innerHTML = icon("pause",20);
+    $("btn-restart").innerHTML = icon("restart",20);
+
+    function selectStrip(amps){
+      selectedAmps = amps;
+      $("strip-10").setAttribute("aria-pressed", amps===10 ? "true" : "false");
+      $("strip-16").setAttribute("aria-pressed", amps===16 ? "true" : "false");
+      state.stripSig = "";
+      render();
+    }
+    $("strip-10").addEventListener("click", function(){ selectStrip(10); });
+    $("strip-16").addEventListener("click", function(){ selectStrip(16); });
+
+    $("btn-start").addEventListener("click", startGame);
+    $("btn-share").addEventListener("click", shareResult);
+    showChallenge();
+    $("btn-again").addEventListener("click", startGame);
+    $("btn-change-strip").addEventListener("click", function(){
+      stopLoop(); resetState(); render(); showScreen("screen-start");
+    });
+    $("btn-restart").addEventListener("click", startGame);
+    $("btn-pause").addEventListener("click", function(){ setPaused(!state.paused); });
+    $("btn-resume").addEventListener("click", function(){ setPaused(false); });
+    $("btn-sound").addEventListener("click", function(){
+      soundOn = !soundOn;
+      $("btn-sound").innerHTML = icon(soundOn ? "soundOn" : "soundOff", 20);
+      $("btn-sound").setAttribute("aria-label", soundOn ? "소리 끄기" : "소리 켜기");
+      $("btn-sound").setAttribute("aria-pressed", soundOn ? "true" : "false");
+      if (soundOn){ ensureAudio(); beep(660,0.08,"sine",0.04); }
+    });
+
+    document.addEventListener("keydown", function(e){
+      if (!$("screen-game").classList.contains("active")) return;
+      if (e.key >= "1" && e.key <= "4"){
+        toggleAppliance(APPLIANCES[Number(e.key)-1].id);
+      } else if (e.key === "p" || e.key === "P"){
+        setPaused(!state.paused);
+      }
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden && state && state.running && !state.paused) setPaused(true);
+    });
+
+    render();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
